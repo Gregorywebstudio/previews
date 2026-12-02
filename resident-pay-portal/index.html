@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resident Payments Portal · Concept</title>
+<meta name="description" content="Branded resident payment portal concept: ACH via Stripe, autopay, receipts and an office dashboard.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Resident Payments Portal · Concept">
+<meta property="og:description" content="Pay common charges and rent online. Office dashboard with imports, invites and QuickBooks CSV export.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163a5f'/%3E%3Cpath d='M9 24V12l7-5 7 5v12h-5v-6h-4v6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14202e;--muted:#64748b;--line:#e3e8ef;--navy:#163a5f;--navy2:#0f2a46;--accent:#1f8f6b;--accent2:#177457;--warn:#b7791f;--red:#c0392b;--soft:#eef3f8;--r:16px;--f:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.55}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.concept{background:#0b1622;color:#b8c4d3;font-size:12px;text-align:center;padding:6px 12px}
+/* switcher */
+.switch{display:flex;justify-content:center;gap:6px;padding:14px;background:#dfe6ef}
+.switch button{border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;background:transparent;color:var(--muted)}
+.switch button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(20,32,46,.1)}
+.view{display:none}.view.on{display:block}
+/* header */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.blogo{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.brand b{display:block;font-size:16px}
+.brand small{color:var(--muted);font-size:12.5px}
+.bsel{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff;font-weight:600}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.av{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+h1{font-size:1.7rem;letter-spacing:-.02em}
+h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:14px}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:700;background:var(--accent);color:#fff;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:var(--accent2)}
+.btn.sec{background:var(--soft);color:var(--navy)}
+.btn.sec:hover{background:#e2eaf3}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* resident */
+.rgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:20px}
+.due{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}
+.due .amt{font-size:2.8rem;font-weight:800;letter-spacing:-.03em;margin:4px 0}
+.due .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:#c6d4e4;margin-bottom:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.ok{background:#e3f5ee;color:var(--accent2)}.pill.pend{background:#fdf3e1;color:var(--warn)}.pill.late{background:#fbe8e6;color:var(--red)}.pill.inv{background:#eaf0f7;color:var(--navy)}
+.due .pill{background:rgba(255,255,255,.14);color:#fff}
+.lines{margin:6px 0 20px;font-size:14px}
+.lines div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.tog{position:relative;width:48px;height:28px;border-radius:999px;background:#cbd5e1;border:0;flex:none;transition:.25s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tog[aria-checked="true"]{background:var(--accent)}.tog[aria-checked="true"]::after{left:23px}
+.bank{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.bank i{width:40px;height:40px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.link{background:none;border:0;color:var(--navy);font-weight:700;text-decoration:underline;padding:0}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}.who span{display:none}}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(11,22,34,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.scrim.on{display:flex}
+.modal{background:#fff;border-radius:20px;width:min(480px,100%);max-height:92vh;overflow:auto;padding:24px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.x{background:none;border:0;font-size:24px;color:var(--muted)}
+.steps{display:flex;gap:6px;margin:14px 0 20px}.steps i{flex:1;height:4px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--accent)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;margin-bottom:10px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:#f3fbf8}
+.opt b{display:block}.opt small{color:var(--muted)}
+.opt .fee{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap}
+.sum{background:var(--soft);border-radius:12px;padding:14px;margin:14px 0;font-size:14px}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}
+.sum .t{font-weight:800;font-size:16px;border-top:1px solid #d6dfea;margin-top:6px;padding-top:8px}
+.fc{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.banks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.banks button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 6px;font-weight:700;font-size:13px}
+.banks button[aria-pressed="true"]{border-color:var(--navy);background:var(--soft)}
+.stripe{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.okicon{width:64px;height:64px;border-radius:50%;background:#e3f5ee;color:var(--accent);display:grid;place-items:center;font-size:30px;margin:6px auto 14px}
+.rcpt{border:1px dashed #c8d3e0;border-radius:12px;padding:14px;font-size:14px;margin:14px 0}
+.rcpt div{display:flex;justify-content:space-between;padding:3px 0}
+/* admin */
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.stat small{color:var(--muted);font-weight:600}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:200px}
+.tools select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.sp{flex:1}
+.tbl{overflow-x:auto}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.set:last-child{border-bottom:0}
+.set b{display:block;font-size:14.5px}.set small{color:var(--muted)}
+.drop{border:2px dashed #c8d3e0;border-radius:14px;padding:22px;text-align:center;background:#fafcfe}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,150%);background:var(--ink);color:#fff;padding:13px 18px;border-radius:12px;font-size:14px;font-weight:600;transition:.4s;z-index:60;max-width:92vw}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.agrid{grid-template-columns:1fr 1fr}.settings{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="concept">Portal concept · building names, residents and amounts are sample data · payments are simulated</div>
+<div class="switch" role="tablist"><button role="tab" aria-selected="true" data-v="res">Resident view</button><button role="tab" aria-selected="false" data-v="adm">Office dashboard</button></div>
+
+<!-- RESIDENT -->
+<section class="view on" id="res">
+  <div class="top"><div class="in">
+    <div class="brand"><span class="blogo" id="rlogo"></span><span><b id="rname"></b><small id="raddr"></small></span></div>
+    <div class="who"><span>Jane Rivera · Unit 4B</span><span class="av">JR</span></div>
+  </div></div>
+  <div class="wrap">
+    <h1>Good afternoon, Jane</h1><p class="muted">Here's your account for <span id="rname2"></span>.</p>
+    <div class="rgrid">
+      <div>
+        <div class="card due">
+          <span class="pill" id="dueTag">● Due Dec 1</span>
+          <div class="amt" id="dueAmt">$1,284.00</div>
+          <div class="meta"><span>Unit 4B · Owner</span><span>Account #WH-0418</span></div>
+          <div class="lines" id="lines"></div>
+          <button class="btn" id="payBtn" style="width:100%">Pay now</button>
+        </div>
+        <div class="ap">
+          <div><b>Autopay</b><br><small class="muted" id="apTxt">Pay automatically on the 1st of each month from your linked bank.</small></div>
+          <button class="tog" role="switch" aria-checked="false" id="apTog" aria-label="Autopay"></button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Payment method</h2>
+        <div class="bank" id="bankBox"><i>🏦</i><span><b>No bank linked yet</b><br><small class="muted">Link securely with Stripe</small></span></div>
+        <button class="btn sec" id="linkBtn" style="width:100%;margin-top:12px">Link bank account</button>
+        <p class="stripe">🔒 Bank linking by Stripe Financial Connections. We never see your login.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h2>Payment history &amp; receipts</h2>
+      <div class="tbl"><table><thead><tr><th>Date</th><th>Description</th><th>Method</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="adm">
+  <div class="top"><div class="in">
+    <div class="brand"><span class="blogo" style="background:#14202e">PM</span><span><b>Office Dashboard</b><small>Westchester Property Management</small></span></div>
+    <select class="bsel" id="bsel" aria-label="Building"></select>
+  </div></div>
+  <div class="wrap">
+    <h1 id="aTitle"></h1><p class="muted">December 2026 common charges</p>
+    <div class="agrid">
+      <div class="card stat"><small>Collected</small><b id="sCol"></b><div class="bar"><i id="sBar"></i></div></div>
+      <div class="card stat"><small>Outstanding</small><b id="sOut"></b></div>
+      <div class="card stat"><small>On autopay</small><b id="sAp"></b></div>
+      <div class="card stat"><small>Invites pending</small><b id="sInv"></b></div>
+    </div>
+    <div class="card">
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search name or unit" aria-label="Search residents">
+        <select id="fs" aria-label="Filter by status"><option value="">All statuses</option><option>Paid</option><option>Processing</option><option>Unpaid</option><option>Invited</option></select>
+        <span class="sp"></span>
+        <button class="btn sec" id="impBtn">⬆ Import residents</button>
+        <button class="btn sec" id="invBtn">✉ Send invites</button>
+        <button class="btn" id="csvBtn">⬇ Export for QuickBooks</button>
+      </div>
+      <div class="tbl"><table><thead><tr><th>Unit</th><th>Resident</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+    <div class="settings">
+      <div class="card"><h2>Building settings</h2>
+        <div class="set"><span><b>Stripe connected account</b><small id="acct"></small></span><span class="pill ok">Connected</span></div>
+        <div class="set"><span><b>Accept card payments</b><small>ACH is always on</small></span><button class="tog" role="switch" aria-checked="true" id="cardTog" aria-label="Accept cards"></button></div>
+        <div class="set"><span><b>Card convenience fee (2.9%)</b><small>Passed to the resident when enabled</small></span><button class="tog" role="switch" aria-checked="true" id="feeTog" aria-label="Convenience fee"></button></div>
+        <div class="set"><span><b>ACH fee</b><small>$1.00 flat, charged to the resident</small></span><button class="tog" role="switch" aria-checked="false" id="achTog" aria-label="ACH fee"></button></div>
+      </div>
+      <div class="card"><h2>Import residents</h2>
+        <div class="drop"><b>Drop a spreadsheet here</b><br><small class="muted">CSV or Excel · unit, name, email, monthly charge</small><br><button class="btn sec" id="imp2" style="margin-top:12px">Choose file</button></div>
+        <p class="muted" style="font-size:13px;margin-top:12px">Duplicates are matched by email and unit, and each resident gets a branded invite to create an account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mh"><h2 id="mt" style="margin:0">Pay December charges</h2><button class="x" id="mx" aria-label="Close">×</button></div>
+  <div class="steps"><i class="on"></i><i></i><i></i></div>
+  <div id="mbody"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const B=[
+ {id:'wh',name:'Willow Hill Condominiums',addr:'White Plains, NY',color:'#163a5f',ini:'WH',card:true,fee:true,ach:false,acct:'acct_1Q…WH47'},
+ {id:'hc',name:'Hudson Court Co-op',addr:'Tarrytown, NY',color:'#7a3b2e',ini:'HC',card:false,fee:false,ach:false,acct:'acct_1Q…HC22'},
+ {id:'bt',name:'Briarcliff Townhomes',addr:'Briarcliff Manor, NY',color:'#2f5d46',ini:'BT',card:true,fee:false,ach:true,acct:'acct_1Q…BT09'}
+];
+let cur=B[0];const $=i=>document.getElementById(i);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>$('toast').classList.remove('on'),2800)}
+// tabs
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));scrollTo(0,0)});
+// ---------- resident
+const charges=[['Common charges',1180],['Reserve fund assessment',75],['Storage unit',29]];
+const due=charges.reduce((a,c)=>a+c[1],0);
+let linked=false,paid=false,autopay=false;
+const hist=[['Nov 1, 2026','November common charges','ACH ••6789',due,'Paid'],['Oct 1, 2026','October common charges','ACH ••6789',due,'Paid'],['Sep 1, 2026','September common charges','Card ••4242',due+due*.029,'Paid']];
+function renderRes(){const b=cur;$('rlogo').textContent=b.ini;$('rlogo').style.background=b.color;$('rname').textContent=b.name;$('rname2').textContent=b.name;$('raddr').textContent=b.addr;
+ document.querySelector('.due').style.background='linear-gradient(135deg,'+b.color+',#0f2a46)';
+ $('lines').innerHTML=charges.map(c=>'<div><span>'+c[0]+'</span><span>'+money(c[1])+'</span></div>').join('');
+ $('dueAmt').textContent=paid?'$0.00':money(due);$('dueTag').textContent=paid?'✓ Paid · thank you':'● Due Dec 1';$('payBtn').disabled=paid;$('payBtn').textContent=paid?'Paid for December':'Pay now';
+ $('bankBox').innerHTML=linked?'<i>🏦</i><span><b>Chase Checking ••6789</b><br><small class="muted">Verified instantly</small></span><span class="pill ok" style="margin-left:auto">Linked</span>':'<i>🏦</i><span><b>No bank linked yet</b><br><small class="muted">Link securely with Stripe</small></span>';
+ $('linkBtn').textContent=linked?'Change bank account':'Link bank account';
+ $('hist').innerHTML=hist.map((h,i)=>'<tr><td>'+h[0]+'</td><td>'+h[1]+'</td><td>'+h[2]+'</td><td>'+money(h[3])+'</td><td><span class="pill '+(h[4]==='Paid'?'ok':'pend')+'">'+h[4]+'</span></td><td><button class="link" data-r="'+i+'">Receipt</button></td></tr>').join('');
+ $('hist').querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>receipt(hist[+x.dataset.r]))}
+$('apTog').onclick=()=>{if(!linked){toast('Link a bank account first to turn on autopay');return}autopay=!autopay;$('apTog').setAttribute('aria-checked',autopay);$('apTxt').textContent=autopay?'On · next payment Jan 1, 2027 from Chase ••6789. You\'ll get a reminder 3 days before.':'Pay automatically on the 1st of each month from your linked bank.';toast(autopay?'Autopay is on':'Autopay turned off')};
+// modal flow
+let method='ach';
+function open(html,step,title){$('mt').textContent=title||'Pay December charges';$('mbody').innerHTML=html;document.querySelectorAll('.steps i').forEach((s,i)=>s.classList.toggle('on',i<step));$('scrim').classList.add('on')}
+function close(){$('scrim').classList.remove('on')}
+$('mx').onclick=close;$('scrim').onclick=e=>{if(e.target===$('scrim'))close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function fees(){const b=cur;let f=0;if(method==='card'&&b.fee)f=due*.029;if(method==='ach'&&b.ach)f=1;return f}
+function linkFlow(after){open('<div class="fc"><b>Connect your bank with Stripe</b><p class="muted" style="font-size:13.5px;margin-top:4px">Choose your bank and sign in on its secure page. '+cur.name+' only receives your account and routing number.</p><div class="banks">'+['Chase','Bank of America','Wells Fargo','Citi','TD Bank','M&T'].map(n=>'<button aria-pressed="false">'+n+'</button>').join('')+'</div></div><button class="btn" id="lk" style="width:100%" disabled>Continue</button><p class="stripe">Powered by Stripe Financial Connections</p>',1,'Link your bank');
+ $('mbody').querySelectorAll('.banks button').forEach(b=>b.onclick=()=>{$('mbody').querySelectorAll('.banks button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('lk').disabled=false});
+ $('lk').onclick=()=>{$('lk').textContent='Verifying…';setTimeout(()=>{linked=true;renderRes();toast('Bank linked and verified');after?after():close()},900)}}
+$('linkBtn').onclick=()=>linkFlow();
+function payFlow(){if(!linked&&!cur.card){linkFlow(payFlow);return}
+ const b=cur;const opts='<button class="opt" data-m="ach" aria-pressed="'+(method==='ach')+'"><span>🏦</span><span><b>Bank account (ACH)</b><small>'+(linked?'Chase ••6789':'Link with Stripe')+'</small></span><span class="fee">'+(b.ach?'+$1.00':'No fee')+'</span></button>'+(b.card?'<button class="opt" data-m="card" aria-pressed="'+(method==='card')+'"><span>💳</span><span><b>Debit or credit card</b><small>Visa, Mastercard, Amex</small></span><span class="fee">'+(b.fee?'+2.9%':'No fee')+'</span></button>':'');
+ if(!b.card)method='ach';
+ const draw=()=>{const f=fees();return '<div class="sum"><div><span>December charges</span><span>'+money(due)+'</span></div><div><span>Convenience fee</span><span>'+money(f)+'</span></div><div class="t"><span>Total</span><span>'+money(due+f)+'</span></div></div>'};
+ open(opts+'<div id="sm">'+draw()+'</div><button class="btn" id="go" style="width:100%">Pay '+money(due+fees())+'</button><p class="stripe">🔒 Processed by Stripe and paid directly to '+b.name+'</p>',2);
+ $('mbody').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{method=o.dataset.m;$('mbody').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===o));$('sm').innerHTML=draw();$('go').textContent='Pay '+money(due+fees())});
+ $('go').onclick=()=>{if(method==='ach'&&!linked){linkFlow(payFlow);return}$('go').textContent='Processing…';$('go').disabled=true;
+  setTimeout(()=>{const f=fees(),row=['Dec 1, 2026','December common charges',method==='ach'?'ACH ••6789':'Card ••4242',due+f,method==='ach'?'Processing':'Paid'];hist.unshift(row);paid=true;renderRes();
+   open('<div class="okicon">✓</div><h2 style="text-align:center">Payment submitted</h2><p class="muted" style="text-align:center">'+(method==='ach'?'Bank payments usually clear in 3–4 business days.':'Your card payment is complete.')+' A receipt has been emailed to jane@example.com.</p>'+rc(row)+'<button class="btn" style="width:100%" onclick="document.getElementById(\'scrim\').classList.remove(\'on\')">Done</button>',3,'Thank you')},1100)}}
+$('payBtn').onclick=payFlow;
+function rc(h){return '<div class="rcpt"><div><b>'+cur.name+'</b></div><div><span>Unit</span><span>4B · Jane Rivera</span></div><div><span>Date</span><span>'+h[0]+'</span></div><div><span>For</span><span>'+h[1]+'</span></div><div><span>Method</span><span>'+h[2]+'</span></div><div><span>Amount</span><b>'+money(h[3])+'</b></div><div><span>Confirmation</span><span>pi_3Q'+Math.random().toString(36).slice(2,8).toUpperCase()+'</span></div></div>'}
+function receipt(h){open(rc(h)+'<button class="btn sec" style="width:100%" onclick="window.print()">Download PDF</button>',3,'Receipt')}
+// ---------- admin
+const names=['Jane Rivera','Marcus Chen','Priya Patel','Tom O\'Brien','Elena Rossi','David Kim','Sarah Levine','Luis Ortega','Hannah Brooks','Omar Haddad','Grace Liu','Peter Novak'];
+const R={};B.forEach((b,bi)=>{R[b.id]=names.map((n,i)=>{const st=['Paid','Paid','Processing','Paid','Unpaid','Paid','Invited','Paid','Unpaid','Paid','Processing','Paid'][(i+bi*3)%12];return{u:(Math.floor(i/4)+1)+'ABCD'[i%4],n:n,t:i%3===2?'Tenant':'Owner',a:[1284,1120,1410,980][i%4],m:st==='Invited'||st==='Unpaid'?'—':(i%4===1&&b.card?'Card':'ACH'),s:st,ap:i%3===0,e:n.toLowerCase().replace(/[^a-z]/g,'.')+'@example.com'}})});
+$('bsel').innerHTML=B.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('');
+const cls={Paid:'ok',Processing:'pend',Unpaid:'late',Invited:'inv'};
+function renderAdm(){const b=cur,rs=R[b.id];$('aTitle').textContent=b.name;$('acct').textContent=b.acct+' · payouts to the building\'s bank';
+ const col=rs.filter(r=>r.s==='Paid'||r.s==='Processing').reduce((a,r)=>a+r.a,0),tot=rs.reduce((a,r)=>a+r.a,0);
+ $('sCol').textContent=money(col);$('sBar').style.width=Math.round(col/tot*100)+'%';$('sOut').textContent=money(tot-col);$('sAp').textContent=rs.filter(r=>r.ap).length+' of '+rs.length;$('sInv').textContent=rs.filter(r=>r.s==='Invited').length;
+ const q=$('q').value.toLowerCase(),f=$('fs').value;
+ $('rows').innerHTML=rs.filter(r=>(!f||r.s===f)&&(!q||(r.n+' '+r.u).toLowerCase().includes(q))).map(r=>'<tr><td><b>'+r.u+'</b></td><td>'+r.n+'<br><small class="muted">'+r.e+'</small></td><td>'+r.t+'</td><td>'+money(r.a)+'</td><td>'+r.m+(r.ap?' <small class="muted">· autopay</small>':'')+'</td><td><span class="pill '+cls[r.s]+'">'+r.s+'</span></td></tr>').join('')||'<tr><td colspan="6" class="muted">No residents match.</td></tr>';
+ ['card','fee','ach'].forEach(k=>$(k+'Tog').setAttribute('aria-checked',b[k]))}
+$('bsel').onchange=()=>{cur=B.find(b=>b.id===$('bsel').value);paid=false;renderAdm();renderRes()};
+$('q').oninput=renderAdm;$('fs').onchange=renderAdm;
+['card','fee','ach'].forEach(k=>$(k+'Tog').onclick=()=>{cur[k]=!cur[k];renderAdm();toast((k==='card'?'Card payments':k==='fee'?'Card convenience fee':'ACH fee')+(cur[k]?' enabled':' disabled')+' for '+cur.name)});
+$('invBtn').onclick=()=>{const n=R[cur.id].filter(r=>r.s==='Invited').length;toast(n?'Invite emails sent to '+n+' resident'+(n>1?'s':''):'No pending invites')};
+const imp=()=>{const add=[{u:'4A',n:'New Resident (imported)',t:'Owner',a:1150,m:'—',s:'Invited',ap:false,e:'new.resident@example.com'}];R[cur.id].push(...add);renderAdm();toast('Imported 1 resident from spreadsheet · invite ready to send')};
+$('impBtn').onclick=imp;$('imp2').onclick=imp;
+$('csvBtn').onclick=()=>{const rs=R[cur.id].filter(r=>r.s==='Paid'||r.s==='Processing');const csv='Date,Customer,Unit,Memo,Amount,Payment Method,Deposit To\n'+rs.map(r=>'12/01/2026,"'+r.n+'",'+r.u+',December common charges,'+r.a.toFixed(2)+','+r.m+',"'+cur.name+' Operating"').join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=cur.id+'-payments-2026-12.csv';a.click();toast('Exported '+rs.length+' payments in QuickBooks Online format')};
+renderRes();renderAdm();
+</script>
+</body>
+</html>
