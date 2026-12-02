@@ -245,7 +245,7 @@ function rc(h){return '<div class="rcpt"><div><b>'+cur.name+'</b></div><div><spa
 function receipt(h){open(rc(h)+'<button class="btn sec" style="width:100%" onclick="window.print()">Download PDF</button>',3,'Receipt')}
 // ---------- admin
 const names=['Jane Rivera','Marcus Chen','Priya Patel','Tom O\'Brien','Elena Rossi','David Kim','Sarah Levine','Luis Ortega','Hannah Brooks','Omar Haddad','Grace Liu','Peter Novak'];
-const R={};B.forEach((b,bi)=>{R[b.id]=names.map((n,i)=>{const st=['Paid','Paid','Processing','Paid','Unpaid','Paid','Invited','Paid','Unpaid','Paid','Processing','Paid'][(i+bi*3)%12];return{u:(Math.floor(i/4)+1)+'ABCD'[i%4],n:n,t:i%3===2?'Tenant':'Owner',a:[1284,1120,1410,980][i%4],m:st==='Invited'||st==='Unpaid'?'—':(i%4===1&&b.card?'Card':'ACH'),s:st,ap:i%3===0,e:n.toLowerCase().replace(/[^a-z]/g,'.')+'@example.com'}})});
+const R={};B.forEach((b,bi)=>{R[b.id]=names.map((n,i)=>{const st=['Paid','Paid','Processing','Paid','Unpaid','Paid','Invited','Paid','Unpaid','Paid','Processing','Paid'][(i+bi*3)%12];return{u:(Math.floor(i/4)+1)+'ABCD'[i%4],n:n,t:i%3===2?'Tenant':'Owner',a:[1284,1120,1410,980][i%4],m:st==='Invited'||st==='Unpaid'?'—':(i%4===1&&b.card?'Card':'ACH'),s:st,ap:i%3===0&&(st==='Paid'||st==='Processing'),e:n.toLowerCase().replace(/[^a-z]/g,'.')+'@example.com'}})});
 $('bsel').innerHTML=B.map(b=>'<option value="'+b.id+'">'+b.name+'</option>').join('');
 const cls={Paid:'ok',Processing:'pend',Unpaid:'late',Invited:'inv'};
 function renderAdm(){const b=cur,rs=R[b.id];$('aTitle').textContent=b.name;$('acct').textContent=b.acct+' · payouts to the building\'s bank';
