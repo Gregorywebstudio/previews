@@ -256,14 +256,14 @@ function renderP(){$('plist').innerHTML=S[tab].map(p=>'<div class="pi"><span><b>
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderP()});renderP();
 // booking
 const all={};tabs.forEach(t=>S[t].forEach(p=>all[p[0]]=p));
-const top=['Women\'s cut & style','Balayage','Blowout','Root touch-up','Men\'s cut','Keratin smoothing'];
+const popular=['Women\'s cut & style','Balayage','Blowout','Root touch-up','Men\'s cut','Keratin smoothing'];
 const stylists=['Any stylist','[Stylist 1]','[Stylist 2]','[Stylist 3]'];
 const days=[];const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let d=new Date();while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()>1)days.push(new Date(d))}
 const times=['9:00','10:30','12:00','1:30','3:00','4:30','6:00'];
 const sel={s:null,st:'Any stylist',d:null,t:null};
 function chips(el,arr,key,label,dis){$(el).innerHTML=arr.map((v,i)=>'<button aria-pressed="'+(sel[key]===v)+'"'+(dis&&dis(i)?' disabled':'')+' data-i="'+i+'">'+(label?label(v):v)+'</button>').join('');
  $(el).querySelectorAll('button').forEach(b=>b.onclick=()=>{sel[key]=arr[+b.dataset.i];if(key==='d')sel.t=null;renderB()})}
-function renderB(){const sv=sel.s&&!top.includes(sel.s)?[sel.s,...top]:top;
+function renderB(){const sv=sel.s&&!popular.includes(sel.s)?[sel.s,...popular]:popular;
  chips('bs',sv,'s');chips('bst',stylists,'st');
  chips('bd',days,'d',v=>dn[v.getDay()]+'<small>'+v.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small>');
  const di=sel.d?days.indexOf(sel.d):0;chips('bt',times,'t',null,i=>sel.d?((i+di)%3===0):true);
