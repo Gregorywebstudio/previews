@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Rose Hair Studio · Website Concept</title>
+<meta name="description" content="Salon website concept: services and pricing, stylists, gallery and online booking.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Maison Rose Hair Studio · Website Concept">
+<meta property="og:description" content="A clean, professional salon website concept with online booking.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23b27a6a'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-style='italic' font-size='17' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--cream:#faf6f2;--blush:#f3e7e1;--rose:#b27a6a;--rose2:#975f50;--ink:#2a2220;--muted:#7b6e69;--line:rgba(42,34,32,.12);--serif:"Bodoni Moda",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
+em{font-style:italic;color:var(--rose)}
+.kick{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--rose)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.06em;border:1px solid var(--ink);background:none;color:var(--ink);transition:.3s}
+.btn-r{background:var(--rose);border-color:var(--rose);color:#fff}.btn-r:hover{background:var(--rose2);border-color:var(--rose2)}
+.btn:not(.btn-r):hover{background:var(--ink);color:#fff}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.concept{background:var(--ink);color:#d8ccc7;font-size:12px;text-align:center;padding:6px 14px}
+header{position:sticky;top:0;z-index:40;background:rgba(250,246,242,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px;gap:20px}
+.logo{font-family:var(--serif);font-size:1.6rem;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:500}
+.menu a{opacity:.75;transition:.2s}.menu a:hover{opacity:1}
+.burger{display:none;background:none;border:0}
+@media(max-width:960px){.menu{display:none}.burger{display:block}.nav .btn{display:none}}
+.menu.open{display:flex!important;position:absolute;top:80px;left:0;right:0;flex-direction:column;background:var(--cream);padding:24px max(22px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(3.2rem,6.6vw,6.2rem);margin:20px 0 22px}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:30rem;margin-bottom:32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:14px;color:var(--muted)}
+.rating b{font-family:var(--serif);font-size:1.8rem;color:var(--ink);font-weight:400}
+.stars{color:var(--rose);letter-spacing:.15em}
+.himg{position:relative;aspect-ratio:4/5}
+.himg .a{position:absolute;inset:0 0 10% 14%;border-radius:220px 220px 14px 14px;background:#e9dcd5 url("https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1200&q=80") center/cover}
+.himg .b{position:absolute;left:0;bottom:0;width:42%;aspect-ratio:3/4;border-radius:14px;border:8px solid var(--cream);background:#e9dcd5 url("https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&w=700&q=80") center/cover}
+.himg .chip{position:absolute;right:-6px;top:12%;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px rgba(42,34,32,.12);font-size:13px}
+.himg .chip b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:400}
+@media(max-width:880px){.hero{grid-template-columns:1fr}.himg{max-width:520px}}
+section{padding-block:clamp(70px,9vw,120px)}
+.sh{text-align:center;max-width:40rem;margin:0 auto 50px}
+.sh h2{font-size:clamp(2.4rem,4.6vw,3.8rem);margin:14px 0 12px}
+.sh p{color:var(--muted)}
+/* services */
+.svc{background:#fff}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.tabs button{border:1px solid var(--line);background:none;border-radius:999px;padding:10px 20px;font-weight:600;font-size:14px;color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;max-width:980px;margin:0 auto}
+.pi{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pi b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.pi small{display:block;color:var(--muted);font-size:13.5px}
+.pi .dots{flex:1;border-bottom:1px dotted #cdbfb9;transform:translateY(-6px)}
+.pi .pr{font-weight:600;white-space:nowrap}
+.pi button{border:0;background:var(--blush);color:var(--rose2);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;margin-left:6px}
+@media(max-width:780px){.plist{grid-template-columns:1fr}}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.split .img{aspect-ratio:5/4;border-radius:16px;background:#e9dcd5 url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&q=80") center/cover}
+.split h2{font-size:clamp(2.3rem,4.4vw,3.6rem);margin:14px 0 18px}
+.split p{color:var(--muted);margin-bottom:14px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.feats div{background:#fff;border-radius:14px;padding:16px 18px;font-size:14px}
+.feats b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mem .ph{aspect-ratio:3/4;border-radius:200px 200px 14px 14px;background:#e9dcd5 center/cover;margin-bottom:14px;transition:transform .6s}
+.mem:hover .ph{transform:translateY(-6px)}
+.mem h3{font-size:1.4rem}
+.mem small{color:var(--muted)}
+@media(max-width:900px){.team{grid-template-columns:1fr 1fr}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.gal div{border-radius:14px;background:#e9dcd5 center/cover}
+.g1{grid-row:span 2}.g4{grid-column:span 2}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.g4{grid-column:span 2}}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border-radius:16px;padding:28px}
+.rev blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.4;margin:12px 0 16px}
+.rev cite{font-style:normal;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+/* booking */
+.book{background:var(--blush)}
+.bgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px)}
+.bgrid h2{font-size:clamp(2.4rem,4.6vw,3.8rem);margin:14px 0 16px}
+.bgrid>div>p{color:var(--muted)}
+.hours{margin-top:26px;font-size:14.5px}
+.hours div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.bk{background:#fff;border-radius:20px;padding:clamp(22px,3vw,34px)}
+.bk h3{font-size:1.5rem;margin-bottom:14px}
+.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:500;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.chips button:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.days button{min-width:62px;line-height:1.25;padding:10px 12px;border-radius:12px}
+.days button small{display:block;font-size:11px;opacity:.75}
+.sum{margin-top:20px;padding:16px;border-radius:14px;background:var(--cream);font-size:14px;min-height:54px}
+.bk .btn{width:100%;justify-content:center;margin-top:16px}
+.bk .btn:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:880px){.bgrid{grid-template-columns:1fr}}
+/* sitemap */
+.smap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.smap div{background:#fff;border-radius:14px;padding:16px}
+.smap b{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:block;margin-bottom:6px}
+.smap span{display:block;font-size:13.5px;color:var(--muted);line-height:1.6}
+@media(max-width:900px){.smap{grid-template-columns:1fr 1fr}}
+footer{background:var(--ink);color:#c7bab5;padding-block:60px 28px;font-size:14px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.fcols h4{color:#fff;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px}
+.fcols a{display:block;margin-bottom:6px}.fcols a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,150%);visibility:hidden;background:var(--ink);color:#fff;padding:14px 20px;border-radius:14px;font-size:14px;transition:.4s;z-index:60;max-width:92vw}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="concept">Salon website concept · salon name, stylists, prices and reviews are placeholders</div>
+<header><div class="wrap nav">
+  <a class="logo" href="#top">Maison <em>Rose</em><small>Hair Studio</small></a>
+  <nav class="menu" id="menu" aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#team">Stylists</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#pages">All pages</a></nav>
+  <a class="btn btn-r" href="#book">Book now</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 9h20M3 17h20" stroke="#2a2220" stroke-width="1.6"/></svg></button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <span class="kick reveal">Hair · Colour · Treatments</span>
+    <h1 class="reveal">Hair that feels <em>like you,</em> only better</h1>
+    <p class="reveal">A calm, modern salon for precision cuts, lived-in colour and treatments that keep your hair healthy between visits.</p>
+    <div class="ctas reveal"><a class="btn btn-r" href="#book">Book an appointment</a><a class="btn" href="#services">View services</a></div>
+    <div class="rating reveal"><b>4.9</b><span><span class="stars">★★★★★</span><br>[000]+ reviews on Google</span></div>
+  </div>
+  <div class="himg reveal"><div class="a" role="img" aria-label="Stylist blow-drying a client's hair"></div><div class="b" role="img" aria-label="Styled blonde hair"></div><div class="chip"><b>Same-week</b>appointments available</div></div>
+</div>
+
+<section id="services" class="svc"><div class="wrap">
+  <div class="sh reveal"><span class="kick">Services &amp; pricing</span><h2>Our <em>menu</em></h2><p>Clear prices, no surprises. Every service starts with a consultation.</p></div>
+  <div class="tabs reveal" role="tablist" id="tabs"></div>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<section id="about"><div class="wrap split">
+  <div class="img reveal" role="img" aria-label="Salon interior"></div>
+  <div class="reveal">
+    <span class="kick">About the studio</span>
+    <h2>A salon built around <em>you</em></h2>
+    <p>[Your salon's story goes here.] We take time to understand your hair, your routine and the look you love, then create something easy to wear every day.</p>
+    <div class="feats"><div><b>Expert stylists</b>Ongoing advanced training</div><div><b>Clean products</b>Gentle, salon-grade brands</div><div><b>Easy booking</b>Online, 24/7</div><div><b>Gift cards</b>The perfect present</div></div>
+  </div>
+</div></section>
+
+<section id="team" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><span class="kick">Meet the team</span><h2>Our <em>stylists</em></h2></div>
+  <div class="team">
+    <div class="mem reveal"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=80')"></div><h3>[Stylist name]</h3><small>Founder · Precision cuts</small></div>
+    <div class="mem reveal"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1629397685944-7073f5589754?auto=format&fit=crop&w=600&q=80')"></div><h3>[Stylist name]</h3><small>Senior stylist · Styling &amp; events</small></div>
+    <div class="mem reveal"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1717160675643-53a7a2ebaa9f?auto=format&fit=crop&w=600&q=80')"></div><h3>[Stylist name]</h3><small>Colourist · Balayage</small></div>
+    <div class="mem reveal"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80')"></div><h3>[Stylist name]</h3><small>Stylist · Treatments</small></div>
+  </div>
+</div></section>
+
+<section id="gallery" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><span class="kick">Our work</span><h2>The <em>gallery</em></h2><p>Sample photos for the concept. Your own before-and-after work goes here.</p></div>
+  <div class="gal reveal">
+    <div class="g1" style="background-image:url('https://images.unsplash.com/photo-1734111719430-fe4a3973f8af?auto=format&fit=crop&w=700&q=80')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1706629503650-cade709d15e3?auto=format&fit=crop&w=600&q=80')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1629397685944-7073f5589754?auto=format&fit=crop&w=600&q=80')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=600&q=80')"></div>
+    <div class="g4" style="background-image:url('https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1000&q=80')"></div>
+    <div style="background-image:url('https://images.unsplash.com/photo-1717160675643-53a7a2ebaa9f?auto=format&fit=crop&w=600&q=80')"></div>
+  </div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="wrap">
+  <div class="sh reveal"><span class="kick">Kind words</span><h2>Client <em>reviews</em></h2></div>
+  <div class="revs">
+    <article class="rev reveal"><span class="stars">★★★★★</span><blockquote>"[Client review about their colour or cut.]"</blockquote><cite>[Client name] · Google</cite></article>
+    <article class="rev reveal"><span class="stars">★★★★★</span><blockquote>"[Client review about the salon experience.]"</blockquote><cite>[Client name] · Google</cite></article>
+    <article class="rev reveal"><span class="stars">★★★★★</span><blockquote>"[Client review about a stylist.]"</blockquote><cite>[Client name] · Google</cite></article>
+  </div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap bgrid">
+  <div class="reveal">
+    <span class="kick">Online booking</span>
+    <h2>Book your <em>visit</em></h2>
+    <p>Choose your service, stylist and time. You'll get a confirmation by email and a reminder the day before.</p>
+    <div class="hours"><div><span>Tue – Fri</span><span>9:00 – 7:00</span></div><div><span>Saturday</span><span>8:00 – 5:00</span></div><div><span>Sun – Mon</span><span>Closed</span></div><div><span>Address</span><span>[Street, City]</span></div></div>
+  </div>
+  <div class="bk reveal" aria-live="polite">
+    <h3>New appointment</h3>
+    <p class="lbl">Service</p><div class="chips" id="bs"></div>
+    <p class="lbl">Stylist</p><div class="chips" id="bst"></div>
+    <p class="lbl">Day</p><div class="chips days" id="bd"></div>
+    <p class="lbl">Time</p><div class="chips" id="bt"></div>
+    <div class="sum" id="bsum">Pick a service to get started.</div>
+    <button class="btn btn-r" id="bgo" disabled>Confirm booking</button>
+  </div>
+</div></section>
+
+<section id="pages"><div class="wrap">
+  <div class="sh reveal"><span class="kick">Proposed site structure</span><h2>All <em>20 pages</em></h2><p>How a 20-page salon site could be organised. Every service page links straight to booking.</p></div>
+  <div class="smap reveal">
+    <div><b>Main</b><span>Home<br>About<br>Meet the Team<br>Contact &amp; Location</span></div>
+    <div><b>Hair services</b><span>Haircuts<br>Colour &amp; Balayage<br>Highlights<br>Blowouts &amp; Styling</span></div>
+    <div><b>More services</b><span>Treatments<br>Extensions<br>Bridal &amp; Events<br>Men's Grooming</span></div>
+    <div><b>Clients</b><span>Pricing<br>Gallery<br>Reviews<br>Gift Cards</span></div>
+    <div><b>Info</b><span>FAQ<br>Book Online<br>Careers<br>Blog</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><span class="logo" style="color:#fff">Maison <em>Rose</em></span><p style="margin-top:12px;max-width:20rem">A modern hair studio for cuts, colour and treatments.</p></div>
+    <div><h4>Services</h4><a href="#services">Haircuts</a><a href="#services">Colour</a><a href="#services">Treatments</a><a href="#services">Bridal</a></div>
+    <div><h4>Studio</h4><a href="#about">About</a><a href="#team">Stylists</a><a href="#gallery">Gallery</a><a href="#pages">FAQ</a></div>
+    <div><h4>Visit</h4><a href="#book">Book online</a><a href="#book">[Phone]</a><a href="#book">[Address]</a><a href="#book">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© Maison Rose Hair Studio · Website concept</span><span>Built for WordPress or GoHighLevel</span></div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const S={Cuts:[['Women\'s cut & style','Consultation, wash, cut and blow-dry',65,60],['Men\'s cut','Precision cut and finish',40,30],['Children\'s cut','Under 12',28,30],['Fringe trim','Between appointments',15,15]],
+Colour:[['Balayage','Hand-painted, lived-in colour',180,180],['Full highlights','Foils, toner and blow-dry',150,150],['Root touch-up','Single process',85,90],['Gloss & toner','Shine and tone refresh',55,45]],
+Styling:[['Blowout','Wash and signature blow-dry',45,45],['Curls & waves','Iron or wand styling',55,45],['Updo','Events and occasions',85,60],['Bridal trial','Plan your wedding look',120,90]],
+Treatments:[['Bond repair','Strengthens damaged hair',45,30],['Keratin smoothing','Frizz-free for up to 4 months',250,180],['Scalp therapy','Detox and massage',40,30],['Deep conditioning','Hydration boost',30,20]]};
+const tabs=Object.keys(S);let tab=tabs[0];
+$('tabs').innerHTML=tabs.map(t=>'<button role="tab" aria-selected="'+(t===tab)+'">'+t+'</button>').join('');
+function renderP(){$('plist').innerHTML=S[tab].map(p=>'<div class="pi"><span><b>'+p[0]+'</b><small>'+p[1]+' · '+p[3]+' min</small></span><span class="dots"></span><span class="pr">from $'+p[2]+'</span><button data-n="'+p[0]+'">Book</button></div>').join('');
+ $('plist').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.s=b.dataset.n;renderB();location.hash='book'})}
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.textContent;$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderP()});renderP();
+// booking
+const all={};tabs.forEach(t=>S[t].forEach(p=>all[p[0]]=p));
+const top=['Women\'s cut & style','Balayage','Blowout','Root touch-up','Men\'s cut','Keratin smoothing'];
+const stylists=['Any stylist','[Stylist 1]','[Stylist 2]','[Stylist 3]'];
+const days=[];const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let d=new Date();while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()>1)days.push(new Date(d))}
+const times=['9:00','10:30','12:00','1:30','3:00','4:30','6:00'];
+const sel={s:null,st:'Any stylist',d:null,t:null};
+function chips(el,arr,key,label,dis){$(el).innerHTML=arr.map((v,i)=>'<button aria-pressed="'+(sel[key]===v)+'"'+(dis&&dis(i)?' disabled':'')+' data-i="'+i+'">'+(label?label(v):v)+'</button>').join('');
+ $(el).querySelectorAll('button').forEach(b=>b.onclick=()=>{sel[key]=arr[+b.dataset.i];if(key==='d')sel.t=null;renderB()})}
+function renderB(){const sv=sel.s&&!top.includes(sel.s)?[sel.s,...top]:top;
+ chips('bs',sv,'s');chips('bst',stylists,'st');
+ chips('bd',days,'d',v=>dn[v.getDay()]+'<small>'+v.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small>');
+ const di=sel.d?days.indexOf(sel.d):0;chips('bt',times,'t',null,i=>sel.d?((i+di)%3===0):true);
+ const p=sel.s&&all[sel.s];
+ $('bsum').innerHTML=p?'<b>'+p[0]+'</b> · '+p[3]+' min · from $'+p[2]+'<br>'+sel.st+(sel.d?' · '+sel.d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'')+(sel.t?' at '+sel.t:''):'Pick a service to get started.';
+ $('bgo').disabled=!(sel.s&&sel.d&&sel.t)}
+renderB();
+$('bgo').onclick=()=>{toast('Booked: '+sel.s+' on '+sel.d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' at '+sel.t+'. (Concept only, nothing was sent.)');sel.t=null;renderB()};
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>$('toast').classList.remove('on'),3600)}
+const mn=$('menu');$('burger').onclick=()=>{const o=mn.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
