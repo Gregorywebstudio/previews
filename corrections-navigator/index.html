@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrections Navigator · Website Concept</title>
+<meta name="description" content="Concept: a mobile-first resource site for people entering, navigating and returning from the U.S. corrections system, and their families.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Corrections Navigator · Website Concept">
+<meta property="og:description" content="The First 90 Days guide, state resources, a guide store and job listings, built for phones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3557'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23f2a541'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+:root{--navy:#1d3557;--navy2:#14263f;--amber:#f2a541;--amber2:#d98a22;--bg:#f7f5f1;--card:#fff;--ink:#1b2330;--muted:#5a6473;--line:#e2ddd4;--ok:#2d7a52;--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6}
+a{color:var(--navy)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:18px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;color:var(--navy2)}
+.concept{background:#0d1726;color:#c3ccd8;font-size:13px;text-align:center;padding:6px 12px}
+.crisis{background:#fff4e0;border-bottom:1px solid #f1d9ad;font-size:15px;padding:8px 0}
+.crisis .wrap{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+header{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.2rem}
+.logo svg{width:30px;height:30px}
+.menu{display:flex;gap:22px;font-size:16px;font-weight:600}
+.menu a{color:#fff;text-decoration:none;opacity:.85}.menu a:hover{opacity:1}
+.mbtn{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 12px;font-weight:600}
+@media(max-width:860px){.menu{display:none}.mbtn{display:block}}
+.menu.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--navy2);padding:16px 18px;gap:14px}
+.hero{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:44px 0 56px}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);max-width:20ch}
+.hero p{color:#d3dbe6;max-width:40rem;margin:14px 0 22px}
+.search{display:flex;background:#fff;border-radius:12px;overflow:hidden;max-width:640px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.search input{flex:1;border:0;padding:16px;font-size:18px;min-width:0;color:var(--ink)}
+.search button{border:0;background:var(--amber);color:var(--navy2);font-weight:700;padding:0 20px}
+.results{max-width:640px;margin-top:10px;background:#fff;border-radius:12px;color:var(--ink);overflow:hidden}
+.results a{display:block;padding:12px 16px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.results a small{display:block;color:var(--muted);font-size:14px}
+.results p{padding:12px 16px;color:var(--muted)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.quick button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:7px 14px;font-size:15px}
+section{padding:52px 0}
+.sh{margin-bottom:24px}
+.sh h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.sh p{color:var(--muted);max-width:44rem;margin-top:6px}
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.who a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);transition:.2s}
+.who a:hover{border-color:var(--navy);transform:translateY(-3px)}
+.who b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--navy2);margin:8px 0 4px}
+.who span{color:var(--muted);font-size:16px}
+.ico{font-size:28px}
+@media(max-width:800px){.who{grid-template-columns:1fr}}
+/* 90 days */
+.stages{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px}
+.stages button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:16px;color:var(--ink)}
+.stages button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--ok);flex:none}
+.check small{display:block;color:var(--muted);font-size:15px}
+.prog{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+/* state */
+.state{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.acc details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.acc summary{padding:16px 18px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";color:var(--amber2);font-size:1.3rem;line-height:1}
+.acc details[open] summary::after{content:"−"}
+.acc .in{padding:0 18px 16px;font-size:16px}
+.acc .in li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#e7eef7;color:var(--navy);margin-left:6px;vertical-align:middle}
+.side{background:var(--navy);color:#fff;border-radius:16px;padding:24px}
+.side h3{color:#fff;margin-bottom:10px}
+.side p{color:#d3dbe6;font-size:16px}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.states span{background:rgba(255,255,255,.1);border-radius:8px;padding:6px 10px;font-size:15px}
+.states span.on{background:var(--amber);color:var(--navy2);font-weight:700}
+@media(max-width:860px){.state{grid-template-columns:1fr}}
+/* store */
+.store{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1.15}
+.cover small{font-family:var(--sans);font-size:13px;font-weight:600;opacity:.85;letter-spacing:.05em;text-transform:uppercase}
+.prod .bd{padding:18px;display:flex;flex-direction:column;flex:1}
+.prod p{color:var(--muted);font-size:16px;margin-bottom:14px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.price{font-weight:700;font-size:1.3rem}
+.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;background:var(--amber);color:var(--navy2);text-decoration:none;display:inline-block}
+.btn:hover{background:var(--amber2)}
+.btn.nv{background:var(--navy);color:#fff}
+@media(max-width:860px){.store{grid-template-columns:1fr}}
+/* jobs */
+.jobs{display:grid;gap:12px}
+.job{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.job b{font-size:1.1rem}
+.job small{display:block;color:var(--muted);font-size:15px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e5f3ec;color:var(--ok)}
+.jfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.jfil button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:15px;color:var(--ink)}
+.jfil button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* contact */
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ctabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;color:var(--ink)}
+.ctabs button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--navy2)}
+#cf{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #cfc8bc;border-radius:10px;padding:12px;font-size:17px;background:#fff;color:var(--ink)}
+textarea{min-height:110px}
+.msg{font-size:15px;min-height:1.2em}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
+footer{background:var(--navy2);color:#c3ccd8;padding:36px 0;font-size:15px}
+.fgrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+.disc{margin-top:18px;font-size:13px;color:#93a1b4;max-width:52rem}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(13,23,38,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
+.scrim.on{display:flex}
+.modal{background:#fff;border-radius:18px;width:min(440px,100%);padding:24px}
+.modal h3{margin-bottom:8px}
+.sum{background:var(--bg);border-radius:12px;padding:14px;margin:14px 0;font-size:16px}
+.sum div{display:flex;justify-content:space-between}
+.x{float:right;background:none;border:0;font-size:24px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept">Website concept for CorrectionsNavigator.com · resource details, prices and jobs are placeholders</div>
+<div class="crisis"><div class="wrap"><span>Need help right now?</span><b>Call or text 988</b><span>for crisis support · <b>211</b> for local services</span></div></div>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#f2a541" stroke-width="2"/><path d="M16 7l2.5 6.5L25 16l-6.5 2.5L16 25l-2.5-6.5L7 16l6.5-2.5z" fill="#f2a541"/></svg>Corrections Navigator</a>
+  <nav class="menu" id="menu" aria-label="Main"><a href="#first90">First 90 Days</a><a href="#states">State Guides</a><a href="#store">Guides Store</a><a href="#jobs">Jobs</a><a href="#contact">Contact</a></nav>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+  <h1>Clear answers for every step, inside and after.</h1>
+  <p>Plain-language guides and official resources for people entering, navigating and coming home from the corrections system, and the families supporting them.</p>
+  <form class="search" role="search" onsubmit="event.preventDefault();doSearch()">
+    <label for="q" class="skip">Search guides and resources</label>
+    <input id="q" type="search" placeholder="Search: ID, housing, parole, visiting…" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <div class="results" id="res" hidden aria-live="polite"></div>
+  <div class="quick" aria-label="Popular searches"><button>Get an ID</button><button>Housing</button><button>Parole check-in</button><button>Visiting rules</button><button>Medicaid</button></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><h2>Where are you right now?</h2><p>Start with the guide that matches your situation.</p></div>
+  <div class="who">
+    <a href="#first90"><span class="ico">🏠</span><b>Coming home</b><span>The First 90 Days: ID, housing, benefits, work and supervision.</span></a>
+    <a href="#states"><span class="ico">🧭</span><b>Inside now</b><span>Intake, programs, commissary, mail and planning for release.</span></a>
+    <a href="#states"><span class="ico">🤝</span><b>Supporting a loved one</b><span>Visiting, sending money, calls, and taking care of yourself.</span></a>
+  </div>
+</div></section>
+
+<section id="first90" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>The First 90 Days</h2><p>A step-by-step checklist. Your progress is saved on this phone.</p></div>
+  <div class="stages" role="tablist" id="stages"></div>
+  <div class="panel"><ul class="check" id="check"></ul>
+    <div class="prog"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
+    <p style="margin-top:16px;font-size:16px"><a href="#store" class="btn nv">Get the full printable guide</a></p></div>
+</div></section>
+
+<section id="states" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>New Jersey guide</h2><p>Official links and contacts organised by stage. Every state uses the same template, so new states can be added quickly.</p></div>
+  <div class="state">
+    <div class="acc" id="acc"></div>
+    <aside class="side"><h3>State guides</h3><p>New Jersey is live first. More states are added from the same reusable template.</p>
+      <div class="states"><span class="on">New Jersey</span><span>New York · soon</span><span>Pennsylvania · soon</span><span>Connecticut · soon</span><span>Delaware · soon</span></div>
+      <p style="margin-top:16px">Can't find what you need? <a href="#contact" style="color:var(--amber)">Ask us</a>.</p></aside>
+  </div>
+</div></section>
+
+<section id="store" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Guides store</h2><p>Instant PDF download after secure checkout. Easy to read on a phone or print.</p></div>
+  <div class="store" id="storeGrid"></div>
+</div></section>
+
+<section id="jobs" style="padding-top:0"><div class="wrap">
+  <div class="sh"><h2>Re-employment job board</h2><p>Second-chance employers that welcome applicants with a record.</p></div>
+  <div class="jfil" id="jfil"></div>
+  <div class="jobs" id="jobList"></div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap cgrid">
+  <div class="sh"><h2>Contact &amp; partners</h2><p>Questions about a guide, or interested in working with us? Choose the right form so it reaches the right person.</p>
+    <p style="margin-top:14px;font-size:16px;color:var(--muted)">We aren't a law firm and can't give legal advice. For emergencies, call 911.</p></div>
+  <div>
+    <div class="ctabs" id="ctabs"><button aria-pressed="true">General question</button><button aria-pressed="false">Attorney</button><button aria-pressed="false">Advertiser</button><button aria-pressed="false">Community organisation</button></div>
+    <form id="cf" novalidate>
+      <div><label for="cn">Name</label><input id="cn" autocomplete="name"></div>
+      <div><label for="ce">Email</label><input id="ce" type="email" autocomplete="email"></div>
+      <div id="orgRow" hidden><label for="co">Organisation or firm</label><input id="co"></div>
+      <div><label for="cm" id="cml">How can we help?</label><textarea id="cm"></textarea></div>
+      <button class="btn nv" type="submit">Send message</button>
+      <p class="msg" id="cmsg" aria-live="polite"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid"><b style="color:#fff">Corrections Navigator</b><span><a href="#first90">First 90 Days</a> · <a href="#states">State guides</a> · <a href="#store">Store</a> · <a href="#jobs">Jobs</a> · <a href="#contact">Contact</a></span></div>
+  <p class="disc">Information is for general guidance and is not legal advice. Always confirm details with the official agency linked on each page.</p>
+</div></footer>
+
+<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="x" id="mx" aria-label="Close">×</button><div id="mb"></div></div></div>
+
+<script>
+const $=i=>document.getElementById(i);
+// ---------- data
+const STAGES={'Day 1–7':[['Get a state ID or replace your license','Bring your release papers to the MVC. [Official link]'],['Check in with your parole or probation officer','Most people must report within 24–72 hours. [Official link]'],['Find safe housing for tonight','Shelter and reentry housing contacts. [Official link]'],['Get a phone','Free Lifeline phone programs. [Official link]']],
+'Day 8–30':[['Apply for Medicaid / health coverage','[Official link]'],['Apply for SNAP food benefits','[Official link]'],['Get your Social Security card','[Official link]'],['Open a bank account','Second-chance banking options. [Official link]']],
+'Day 31–90':[['Start a job search','See our second-chance job board below.'],['Look into record expungement','Check if you qualify. [Official link]'],['Find longer-term housing','[Official link]'],['Reconnect with family and support','Peer groups and family programs. [Official link]']]};
+const NJ=[['Arrest & court','Public defender and court contacts',['Office of the Public Defender [Official link]','Court case lookup [Official link]','Bail and pretrial services [Official link]']],
+['Entering prison or jail','Intake, property and first weeks',['NJ Department of Corrections inmate locator [Official link]','What to expect at intake','Medical and mental health requests']],
+['Staying connected','Visits, calls, mail and money',['Visiting rules and schedules [Official link]','Approved phone and messaging services','Sending money safely']],
+['Release & parole','Planning, parole and supervision',['State Parole Board [Official link]','Reentry planning checklist','Conditions of supervision explained']],
+['Coming home','ID, benefits, housing and work',['MVC ID for returning citizens [Official link]','Reentry service providers by county','Expungement eligibility [Official link]']]];
+const GUIDES=[{id:1,t:'The First 90 Days',s:'New Jersey edition',d:'The complete step-by-step reentry checklist, with every official contact.',p:14.99,c:'#1d3557'},{id:2,t:'Supporting a Loved One',s:'Family guide',d:'Visits, calls, money, and caring for yourself while they are inside.',p:9.99,c:'#7a3e48'},{id:3,t:'Job Search After a Record',s:'Work guide',d:'Resume templates, interview answers, and second-chance employers.',p:9.99,c:'#2d6a4f'}];
+const JOBS=[['Warehouse Associate','[Employer] · Newark, NJ','Full-time','Warehouse'],['Line Cook','[Employer] · Trenton, NJ','Full-time','Food service'],['CDL Driver Trainee','[Employer] · Camden, NJ','Training paid','Transport'],['Construction Laborer','[Employer] · Jersey City, NJ','Full-time','Construction'],['Customer Service Rep','[Employer] · Remote','Part-time','Office']];
+// ---------- search
+const IDX=[];Object.entries(STAGES).forEach(([s,l])=>l.forEach(i=>IDX.push([i[0],'First 90 Days · '+s,'#first90'])));NJ.forEach(n=>n[2].forEach(i=>IDX.push([i.replace(' [Official link]',''),'New Jersey · '+n[0],'#states'])));GUIDES.forEach(g=>IDX.push([g.t+' guide','Store · $'+g.p,'#store']));JOBS.forEach(j=>IDX.push([j[0],'Jobs · '+j[1],'#jobs']));
+const SYN={id:'id license mvc',housing:'housing shelter',parole:'parole probation supervision officer',visit:'visit visiting',medicaid:'medicaid health'};
+function doSearch(){const q=$('q').value.trim().toLowerCase();const r=$('res');if(!q){r.hidden=true;return}
+ const words=q.split(/\s+/);const hits=IDX.filter(i=>words.some(w=>(i[0]+' '+i[1]).toLowerCase().includes(w)||Object.entries(SYN).some(([k,v])=>v.includes(w)&&(i[0]+i[1]).toLowerCase().includes(k)))).slice(0,6);
+ r.hidden=false;r.innerHTML=hits.length?hits.map(h=>'<a href="'+h[2]+'">'+h[0]+'<small>'+h[1]+'</small></a>').join(''):'<p>No results. Try "ID", "housing" or "parole".</p>'}
+$('q').oninput=doSearch;document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent.replace('Get an ','').replace(' check-in','').replace(' rules','');doSearch()});
+// ---------- 90 days
+let stage=Object.keys(STAGES)[0];let done={};try{done=JSON.parse(localStorage.getItem('cn90')||'{}')}catch(e){}
+$('stages').innerHTML=Object.keys(STAGES).map(s=>'<button role="tab" aria-selected="'+(s===stage)+'">'+s+'</button>').join('');
+$('stages').querySelectorAll('button').forEach(b=>b.onclick=()=>{stage=b.textContent;$('stages').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));render90()});
+function render90(){$('check').innerHTML=STAGES[stage].map((i,k)=>{const id=stage+k;return '<li><input type="checkbox" id="c'+k+'" data-id="'+id+'"'+(done[id]?' checked':'')+'><label for="c'+k+'" style="font-weight:600;margin:0">'+i[0]+'<small>'+i[1]+'</small></label></li>'}).join('');
+ $('check').querySelectorAll('input').forEach(c=>c.onchange=()=>{done[c.dataset.id]=c.checked;try{localStorage.setItem('cn90',JSON.stringify(done))}catch(e){}prog()});prog()}
+function prog(){const all=Object.values(STAGES).flat().length,n=Object.values(done).filter(Boolean).length;$('ptxt').textContent=n+' of '+all+' steps done';$('pbar').style.width=(n/all*100)+'%'}
+render90();
+// ---------- NJ
+$('acc').innerHTML=NJ.map((n,i)=>'<details'+(i===4?' open':'')+'><summary>'+n[0]+'</summary><div class="in"><p style="color:var(--muted);margin-bottom:8px">'+n[1]+'</p><ul>'+n[2].map(x=>'<li>'+x.replace(' [Official link]','')+(x.includes('[Official')?'<span class="tag">Official</span>':'')+'</li>').join('')+'</ul></div></details>').join('');
+// ---------- store
+$('storeGrid').innerHTML=GUIDES.map(g=>'<article class="prod"><div class="cover" style="background:linear-gradient(160deg,'+g.c+',#0d1726)"><small>'+g.s+'</small>'+g.t+'</div><div class="bd"><p>'+g.d+'</p><div class="row"><span class="price">$'+g.p.toFixed(2)+'</span><button class="btn" data-g="'+g.id+'">Buy &amp; download</button></div></div></article>').join('');
+function modal(h){$('mb').innerHTML=h;$('scrim').classList.add('on')}
+const close=()=>$('scrim').classList.remove('on');$('mx').onclick=close;$('scrim').onclick=e=>{if(e.target===$('scrim'))close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('storeGrid').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=GUIDES.find(x=>x.id==b.dataset.g);
+ modal('<h3>Checkout</h3><div class="sum"><div><span>'+g.t+' (PDF)</span><b>$'+g.p.toFixed(2)+'</b></div></div><label for="me">Email for your download link</label><input id="me" type="email" placeholder="you@example.com"><p style="font-size:14px;color:var(--muted);margin:10px 0">Secure payment by Stripe. Card, Apple Pay or Google Pay.</p><button class="btn nv" id="pay" style="width:100%">Pay $'+g.p.toFixed(2)+'</button>');
+ $('pay').onclick=()=>{$('pay').textContent='Processing…';setTimeout(()=>modal('<h3>✓ Thank you</h3><p>Your guide is ready. We also emailed you a download link that works for 7 days.</p><div class="sum"><div><span>'+g.t+'.pdf</span><span>2.4 MB</span></div></div><button class="btn" style="width:100%" onclick="this.textContent=\'Concept only, no file attached\'">Download PDF</button>'),900)}});
+// ---------- jobs
+const cats=['All',...new Set(JOBS.map(j=>j[3]))];let jc='All';
+$('jfil').innerHTML=cats.map(c=>'<button aria-pressed="'+(c===jc)+'">'+c+'</button>').join('');
+function renderJobs(){$('jobList').innerHTML=JOBS.filter(j=>jc==='All'||j[3]===jc).map(j=>'<div class="job"><span><b>'+j[0]+'</b><small>'+j[1]+'</small></span><span class="pill">'+j[2]+'</span><a class="btn nv" href="#jobs">Apply</a></div>').join('')}
+$('jfil').querySelectorAll('button').forEach(b=>b.onclick=()=>{jc=b.textContent;$('jfil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderJobs()});renderJobs();
+// ---------- contact
+const CT={'General question':'How can we help?','Attorney':'Practice areas and counties you serve','Advertiser':'What would you like to promote?','Community organisation':'Tell us about your programs'};let ct='General question';
+$('ctabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ct=b.textContent;$('ctabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('orgRow').hidden=ct==='General question';$('cml').textContent=CT[ct]});
+$('cf').onsubmit=e=>{e.preventDefault();const ok=$('cn').value.trim()&&/^\S+@\S+\.\S+$/.test($('ce').value);$('cmsg').style.color=ok?'var(--ok)':'#b3261e';$('cmsg').textContent=ok?'Thanks. Your '+ct.toLowerCase()+' message is on its way. (Concept only, nothing was sent.)':'Please add your name and a valid email.'};
+// ---------- menu
+const mn=$('menu');$('mbtn').onclick=()=>{const o=mn.classList.toggle('open');$('mbtn').setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');$('mbtn').setAttribute('aria-expanded',false)});
+</script>
+</body>
+</html>
