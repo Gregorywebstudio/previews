@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyShield App Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0b0d10);--ink:light-dark(#0f1115,#eef1f5);--mut:light-dark(#5b6270,#9aa3b2);--card:light-dark(#fff,#16191e);--line:light-dark(#e3e7ee,#262a31);--blue:light-dark(#1561d6,#4d92ff);--blue-soft:light-dark(#e6effd,#132440);--org:light-dark(#d9480f,#ff7a3d);--org-soft:light-dark(#fff1e8,#33190c);--black:#0b0c0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(28px,5vw,72px);align-items:center}
+.pitch h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 16px;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+.pitch p{max-width:56ch;margin:0 0 18px;color:var(--mut);font-size:17px}
+.pitch ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.pitch li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.pitch li b{color:var(--ink)}
+.pitch li span.n{width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px}
+.note{font-size:13px;color:var(--mut)}
+.phone{width:400px;height:820px;border-radius:52px;background:var(--black);padding:12px;box-shadow:0 40px 80px -30px rgba(10,20,40,.45),inset 0 0 0 2px #2a2d33}
+.screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.phone{margin:0 auto}}
+@media(max-width:600px){.wrap{padding:0;gap:0}.pitch{padding:24px 16px}.phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}}
+</style>
+<main class="wrap">
+  <section class="pitch">
+    <h1>ReadyShield in your pocket</h1>
+    <p>A working prototype of a ReadyShield app: the same calm guidance as readyshieldsafe.com, plus tools families keep on their phone for the moment they need them. Tap around the phone to try it.</p>
+    <ul>
+      <li><span class="n">1</span><div><b>Right Now alerts</b> — Robin's storm updates, the same as the Right Now page, sent as a notice.</div></li>
+      <li><span class="n">2</span><div><b>Go-bag checklist</b> — tick items off and watch the family's readiness score rise.</div></li>
+      <li><span class="n">3</span><div><b>Family plan</b> — contacts, meeting places and needs, kept on the phone and usable offline.</div></li>
+      <li><span class="n">4</span><div><b>Event guides</b> — short steps for storms, outages, floods and more, from Ready.gov and the National Weather Service.</div></li>
+      <li><span class="n">5</span><div><b>Robin's picks</b> — the products you trust, linked to Amazon like the website. Once your Amazon account is active, these links can earn for ReadyShield too.</div></li>
+    </ul>
+    <p class="note">Prototype for discussion. The alert and product picks are sample content; guide steps follow Ready.gov basics.</p>
+  </section>
+
+<style>
+.top{padding:46px 20px 12px;background:var(--black);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand svg{flex:none}
+.tag{font-size:13px;color:#8fb8ff;margin-top:2px}
+.view{flex:1;overflow-y:auto;padding:16px 16px 24px;display:none}
+.view.on{display:block}
+.h2{font-size:22px;font-weight:800;margin:4px 0 12px;line-height:1.15}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.alert{background:var(--org-soft);border-color:transparent}
+.alert .k{color:var(--org);font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.alert .k i{width:8px;height:8px;border-radius:50%;background:var(--org);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.alert h3{margin:6px 0 4px;font-size:17px;line-height:1.25}
+.alert p{margin:0;font-size:15px;color:var(--mut)}
+.sm{font-size:13px;color:var(--mut)}
+.score{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.ring{width:96px;height:96px}
+.score b{font-size:17px;display:block}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;text-align:start;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
+.qa b{font-size:15px}.qa span{font-size:13px;color:var(--mut)}
+.qa.red{background:var(--black);color:#fff;border-color:var(--black)}.qa.red span{color:#cfd4dc}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .3s}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue);flex:none}
+.item label{flex:1;font-size:15px;cursor:pointer}
+.item small{display:block;color:var(--mut);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:13px;color:var(--mut)}
+.field input{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;min-height:44px;width:100%}
+.big911{display:flex;justify-content:space-between;align-items:center;background:var(--black);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.big911 b{font-size:28px}
+.prod{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.prod .ph{width:64px;height:64px;border-radius:14px;background:var(--blue-soft);display:grid;place-items:center}
+.prod a{color:var(--blue);font-weight:700;font-size:14px;text-decoration:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 4px 18px}
+.tab{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11.5px;color:var(--mut);min-height:52px;padding:6px 0}
+.tab.on{color:var(--blue);font-weight:700}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+</style>
+  <div class="phone"><div class="screen" id="screen">
+    <header class="top">
+      <div class="brand"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 8.5-5.6 14.4-13 17C7.6 30.4 2 24.5 2 16V6z" fill="#1561d6"/><path d="M15 1 28 6v10c0 8.5-5.6 14.4-13 17z" fill="#0e4aa8"/><path d="m9 17 4.2 4.2L21.5 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ReadyShield</div>
+      <div class="tag">Organize. Ready. Relax.</div>
+    </header>
+
+    <section class="view on" id="v-home">
+      <div class="card alert">
+        <div class="k"><i></i>Right Now · sample alert</div>
+        <h3>Winter storm moving through the region</h3>
+        <p>Charge phones tonight, keep a flashlight handy and check on older neighbors.</p>
+        <button class="chip" style="margin-top:10px" data-go="guides" data-ev="winter">Open winter storm guide</button>
+      </div>
+      <div class="card score">
+        <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 48 48)" style="transition:stroke-dashoffset .4s"/><text id="ringTxt" x="48" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="var(--ink)">0%</text></svg>
+        <div><b>Family readiness</b><span class="sm" id="scoreNote">Start your go-bag and family plan.</span></div>
+      </div>
+      <div class="quick">
+        <button class="qa" data-go="kit"><b>Go-bag</b><span id="qaKit">0 of 0 packed</span></button>
+        <button class="qa" data-go="plan"><b>Family plan</b><span id="qaPlan">Not started</span></button>
+        <button class="qa" data-go="guides"><b>What to do</b><span>8 emergency guides</span></button>
+        <button class="qa red" data-go="plan"><b>Emergency: 911</b><span>Call first, then use the app</span></button>
+      </div>
+    </section>
+
+    <section class="view" id="v-kit">
+      <div class="h2">Go-bag checklist</div>
+      <div class="card"><div class="sm" id="kitCount"></div><div class="bar"><i id="kitBar"></i></div><div class="sm">Based on the Ready.gov basic disaster supplies kit.</div></div>
+      <div class="card" id="kitList"></div>
+    </section>
+
+    <section class="view" id="v-plan">
+      <div class="h2">Family emergency plan</div>
+      <div class="big911"><div><div class="sm" style="color:#cfd4dc">Life-threatening emergency</div><b>Call 911</b></div><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+      <form class="card" id="planForm">
+        <div class="field"><label for="p1">Out-of-town contact (name and phone)</label><input id="p1" autocomplete="off"></div>
+        <div class="field"><label for="p2">Meeting place near home</label><input id="p2" autocomplete="off"></div>
+        <div class="field"><label for="p3">Meeting place outside the neighborhood</label><input id="p3" autocomplete="off"></div>
+        <div class="field"><label for="p4">Doctor or pharmacy phone</label><input id="p4" autocomplete="off"></div>
+        <div class="field"><label for="p5">Medicines, allergies or special needs</label><input id="p5" autocomplete="off"></div>
+        <div class="field"><label for="p6">Pets (names and food)</label><input id="p6" autocomplete="off"></div>
+        <button class="btn" type="submit">Save plan on this phone</button>
+      </form>
+    </section>
+
+    <section class="view" id="v-guides">
+      <div class="h2">What to do</div>
+      <div class="chips" id="evChips"></div>
+      <div class="card" id="evCard"></div>
+      <p class="sm">Guidance summarized from Ready.gov and NOAA/NWS. Always follow local officials.</p>
+    </section>
+
+    <section class="view" id="v-shop">
+      <div class="h2">Robin's picks</div>
+      <p class="sm" style="margin-top:-6px">ReadyShield products are available on Amazon. Sample picks.</p>
+      <div id="shopList"></div>
+    </section>
+
+    <nav class="tabs" id="tabs"></nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div></div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('rs-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('rs-'+k,JSON.stringify(v))}catch(e){}}};
+
+const KIT=[["Water","1 gallon per person per day, for several days"],["Non-perishable food","Several days' supply, plus a manual can opener"],["Battery or hand-crank radio","NOAA Weather Radio with tone alert"],["Flashlight and extra batteries",""],["First aid kit",""],["Prescription medicines and glasses",""],["Phone charger and backup battery",""],["Whistle","To signal for help"],["Dust masks","Plus plastic sheeting and duct tape"],["Wipes, garbage bags, ties","For personal sanitation"],["Wrench or pliers","To turn off utilities"],["Local maps",""],["Cash",""],["Copies of important papers","IDs, insurance, bank records, in a waterproof bag"],["Pet food and water",""]];
+const EV={
+winter:["Winter storm",["Stay indoors and dress in layers of warm clothing.","Run generators outside only, at least 20 feet from windows and doors, to avoid carbon monoxide.","Watch for frostbite and hypothermia: numbness, shivering, confusion.","Let faucets drip to help keep pipes from freezing.","Check on older neighbors and anyone living alone."]],
+power:["Power outage",["Keep the fridge and freezer closed: food stays cold about 4 hours in a fridge, about 48 in a full freezer.","Use flashlights, not candles.","Unplug appliances and electronics to avoid damage from surges.","Never use a generator, grill or camp stove indoors.","Throw out food that has been above 40 °F for 2 hours or more."]],
+hurricane:["Hurricane",["Know your evacuation zone and route.","Leave when local officials tell you to.","Bring in outdoor items that could blow away.","Turn Around, Don't Drown: never walk or drive through flood water.","Keep your go-bag and papers ready to grab."]],
+tornado:["Tornado",["Go to a basement, or a small interior room on the lowest floor with no windows.","Cover your head and neck with your arms or a blanket.","Mobile homes are not safe: go to a sturdy building.","Do not try to outrun a tornado in a vehicle in town traffic."]],
+flood:["Flood",["Move to higher ground right away if told to.","Six inches of moving water can knock you down; one foot can sweep a car away.","Stay off bridges over fast-moving water.","Stay out of flood water: it can hide debris and live wires."]],
+wildfire:["Wildfire",["Sign up for local emergency alerts.","Keep your go-bag in the car during fire season.","Leave early if officials say so: don't wait.","Wear an N95 mask to reduce smoke you breathe in."]],
+heat:["Extreme heat",["Stay in air-conditioning when you can; visit a cooling center if not.","Drink water often, even before you feel thirsty.","Never leave people or pets in a parked car.","Know the signs of heat stroke: high body temperature, confusion, fainting. Call 911."]],
+quake:["Earthquake",["Drop, Cover, and Hold On.","Stay inside until the shaking stops; stay away from windows.","If in bed, stay there and cover your head with a pillow.","Expect aftershocks."]]};
+const SHOP=[["NOAA weather radio","Hand-crank and solar, with phone charging","radio"],["72-hour emergency kit","Food, water and basics for two people","bag"],["LED lantern, 2-pack","Battery powered, for power outages","light"],["Portable power bank","Keeps phones charged for days","bolt"],["First aid kit","Family size, with a guide","plus"]];
+const ICON={radio:'<rect x="4" y="9" width="24" height="16" rx="3"/><circle cx="12" cy="17" r="4"/><path d="M20 14h5M20 18h5M8 9l14-5"/>',bag:'<rect x="5" y="10" width="22" height="17" rx="3"/><path d="M11 10V7a5 5 0 0 1 10 0v3M5 16h22"/>',light:'<path d="M12 6h8l2 5v14a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V11z"/><path d="M16 15v4"/>',bolt:'<rect x="8" y="4" width="16" height="24" rx="3"/><path d="m17 9-4 7h6l-4 7"/>',plus:'<rect x="4" y="8" width="24" height="18" rx="3"/><path d="M16 12v10M11 17h10"/>'};
+const TABS=[["home","Home",'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],["kit","Go-bag",'<rect x="4" y="8" width="16" height="13" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],["plan","Plan",'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5"/>'],["guides","Guides",'<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>'],["shop","Picks",'<path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/>']];
+
+let packed=store.get('kit',[]);
+let plan=store.get('plan',{});
+let ev='winter';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));$('#v-'+v).scrollTop=0}
+
+$('#tabs').innerHTML=TABS.map(([v,l,p])=>`<button class="tab${v==='home'?' on':''}" data-v="${v}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>${l}</button>`).join('');
+
+function renderKit(){
+  $('#kitList').innerHTML=KIT.map(([n,d],i)=>`<div class="item"><input type="checkbox" id="k${i}" data-i="${i}"${packed.includes(i)?' checked':''}><label for="k${i}">${n}${d?`<small>${d}</small>`:''}</label></div>`).join('');
+}
+function planCount(){return ['p1','p2','p3','p4','p5','p6'].filter(k=>(plan[k]||'').trim()).length}
+function update(){
+  const k=packed.length,t=KIT.length,p=planCount();
+  $('#kitCount').textContent=`${k} of ${t} items packed`;
+  $('#kitBar').style.width=(k/t*100)+'%';
+  $('#qaKit').textContent=`${k} of ${t} packed`;
+  $('#qaPlan').textContent=p?`${p} of 6 filled in`:'Not started';
+  const s=Math.round((k/t*0.6+p/6*0.4)*100);
+  $('#ringArc').style.strokeDashoffset=251.3*(1-s/100);
+  $('#ringTxt').textContent=s+'%';
+  $('#scoreNote').textContent=s>=100?'Fully ready. Check supplies every six months.':s>=50?'Good progress. Keep going.':'Start your go-bag and family plan.';
+}
+
+function renderEv(){
+  $('#evChips').innerHTML=Object.entries(EV).map(([k,[n]])=>`<button class="chip${k===ev?' on':''}" data-ev="${k}">${n}</button>`).join('');
+  const [n,steps]=EV[ev];
+  $('#evCard').innerHTML=`<div class="h2" style="font-size:19px">${n}</div><ol class="steps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+}
+
+$('#shopList').innerHTML=SHOP.map(([n,d,ic])=>`<div class="card prod"><div class="ph"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICON[ic]}</svg></div><div><b>${n}</b><div class="sm">${d}</div><a href="https://readyshieldsafe.com/">View on Amazon</a></div></div>`).join('');
+
+for(const k of Object.keys(plan)){const el=document.getElementById(k);if(el)el.value=plan[k]}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-v],[data-go],[data-ev]');if(!t)return;
+  if(t.dataset.ev){ev=t.dataset.ev;renderEv()}
+  if(t.dataset.v)go(t.dataset.v);
+  if(t.dataset.go)go(t.dataset.go);
+});
+$('#kitList').addEventListener('change',e=>{
+  const i=+e.target.dataset.i;packed=e.target.checked?[...packed,i]:packed.filter(x=>x!==i);store.set('kit',packed);update();
+  if(packed.length===KIT.length)toast('Go-bag complete. Well done!');
+});
+$('#planForm').addEventListener('submit',e=>{
+  e.preventDefault();['p1','p2','p3','p4','p5','p6'].forEach(k=>plan[k]=document.getElementById(k).value);store.set('plan',plan);update();toast('Plan saved on this phone');
+});
+
+renderKit();renderEv();update();
+}
+</script>
+</body>
+</html>
