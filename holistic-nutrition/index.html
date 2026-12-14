@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooted Table Nutrition | Holistic Health & Nutrition Coaching</title>
+<meta name="description" content="Holistic nutrition coaching that helps you rebuild energy, balance hormones and heal your gut, without restrictive dieting. Book a free discovery call.">
+<meta property="og:title" content="Rooted Table Nutrition | Website Concept">
+<meta property="og:description" content="A calm, conversion-focused website concept for a holistic health & nutrition coach.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%237A8B6F'/><path d='M32 48c0-14 6-22 16-26-2 12-8 22-16 26zm0 0c0-10-4-17-12-20 1 9 5 16 12 20z' fill='%23F7F1E8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#7A8B6F; --sage-dark:#4F5D47; --cream:#F7F1E8; --sand:#EADFCF;
+  --clay:#C47A57; --ink:#2E2A26; --muted:#6D655D; --white:#fff;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+  --radius:22px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+h2{font-size:clamp(2rem,4.2vw,3.1rem)}
+h3{font-size:1.6rem}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);font-weight:700;margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;font-size:.95rem;transition:.3s ease;cursor:pointer;border:2px solid transparent}
+.btn-primary{background:var(--clay);color:var(--white)}
+.btn-primary:hover{background:#ab6445;transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(196,122,87,.6)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+/* concept banner */
+.concept{background:var(--ink);color:var(--sand);text-align:center;font-size:.8rem;padding:9px 16px;letter-spacing:.04em}
+.concept b{color:#fff}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(247,241,232,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(46,42,38,.07)}
+nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.55rem;font-weight:600}
+.logo svg{width:34px;height:34px}
+.menu{display:flex;gap:34px;align-items:center;font-size:.95rem;font-weight:500}
+.menu a:not(.btn){position:relative}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--clay);transition:.3s}
+.menu a:not(.btn):hover::after{width:100%}
+.menu .btn{padding:12px 22px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{padding:80px 0 100px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero p.lead{font-size:1.15rem;color:var(--muted);margin:24px 0 36px;max-width:520px}
+.hero h1 em{font-style:italic;color:var(--sage-dark)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-trust{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+.hero-trust div{font-size:.88rem;color:var(--muted)}
+.hero-trust strong{display:block;font-family:var(--serif);font-size:2rem;color:var(--ink);line-height:1}
+.hero-img{position:relative}
+.hero-img .main{border-radius:240px 240px var(--radius) var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 40px 80px -40px rgba(46,42,38,.45)}
+.hero-badge{position:absolute;left:-30px;bottom:50px;background:var(--white);padding:18px 22px;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.25);display:flex;gap:14px;align-items:center;max-width:250px;animation:float 5s ease-in-out infinite}
+.hero-badge .dot{width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
+.hero-badge p{font-size:.85rem;line-height:1.35}
+.hero-badge b{display:block;font-size:.95rem}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1}
+.blob.a{width:420px;height:420px;background:var(--sand);top:-120px;right:-100px}
+.blob.b{width:300px;height:300px;background:#d9e0cf;bottom:-80px;left:-80px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* logos strip */
+.strip{border-top:1px solid rgba(46,42,38,.08);border-bottom:1px solid rgba(46,42,38,.08);padding:26px 0}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.strip span{font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--muted)}
+
+/* sections */
+section{padding:110px 0}
+.center{text-align:center;max-width:680px;margin:0 auto 60px}
+.center p{color:var(--muted);margin-top:16px}
+
+/* pain */
+.pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pain{background:var(--white);border-radius:var(--radius);padding:32px 26px;transition:.35s}
+.pain:hover{transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(46,42,38,.35)}
+.pain .ic{font-size:1.8rem;margin-bottom:16px}
+.pain h3{font-size:1.35rem;margin-bottom:8px}
+.pain p{color:var(--muted);font-size:.95rem}
+
+/* about */
+.about{background:var(--sage-dark);color:var(--cream)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.about img{border-radius:var(--radius);aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .eyebrow{color:#E9B79C}
+.about p{color:rgba(247,241,232,.82);margin:20px 0}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 34px}
+.creds span{border:1px solid rgba(247,241,232,.3);padding:8px 16px;border-radius:999px;font-size:.85rem}
+.about .btn-ghost{border-color:var(--cream);color:var(--cream)}
+.about .btn-ghost:hover{background:var(--cream);color:var(--sage-dark)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.svc{background:var(--white);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -35px rgba(46,42,38,.4)}
+.svc img{aspect-ratio:16/11;object-fit:cover;transition:.6s}
+.svc:hover img{transform:scale(1.05)}
+.svc .imgw{overflow:hidden}
+.svc-body{padding:30px 28px 32px;display:flex;flex-direction:column;flex:1}
+.svc-body .tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;color:var(--sage);font-weight:700}
+.svc-body h3{margin:8px 0 12px}
+.svc-body p{color:var(--muted);font-size:.95rem;flex:1}
+.svc-body a{margin-top:22px;font-weight:700;color:var(--clay);font-size:.92rem}
+.svc-body a:hover{text-decoration:underline}
+.svc.feature{outline:2px solid var(--clay)}
+
+/* process */
+.process{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.step{position:relative;padding-top:70px}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;left:0;font-family:var(--serif);font-size:3.6rem;color:var(--clay);line-height:1}
+.step h3{margin-bottom:10px}
+.step p{color:var(--muted)}
+
+/* testimonials */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.t{background:var(--white);border-radius:var(--radius);padding:34px 30px}
+.t .stars{color:var(--clay);letter-spacing:3px;margin-bottom:14px}
+.t blockquote{font-family:var(--serif);font-size:1.3rem;line-height:1.4;margin-bottom:22px}
+.t cite{font-style:normal;font-size:.9rem;color:var(--muted)}
+.t cite b{color:var(--ink);display:block}
+.note{text-align:center;font-size:.8rem;color:var(--muted);margin-top:22px;font-style:italic}
+
+/* instagram */
+.ig-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:20px;flex-wrap:wrap}
+.ig{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ig a{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1}
+.ig img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.ig a::after{content:"♡";position:absolute;inset:0;display:grid;place-items:center;font-size:1.8rem;color:#fff;background:rgba(79,93,71,.55);opacity:0;transition:.3s}
+.ig a:hover::after{opacity:1}
+.ig a:hover img{transform:scale(1.08)}
+
+/* cta */
+.cta{padding:0 0 110px}
+.cta-box{background:linear-gradient(135deg,var(--clay),#a85e40);color:#fff;border-radius:32px;padding:80px 60px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta-box::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;border:60px solid rgba(255,255,255,.08);right:-120px;top:-140px}
+.cta-box p{opacity:.9;margin-top:16px}
+.booking{background:#fff;color:var(--ink);border-radius:20px;padding:28px;position:relative;z-index:1}
+.booking h4{font-family:var(--serif);font-size:1.4rem;margin-bottom:4px}
+.booking small{color:var(--muted)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.slots button{border:1px solid var(--sand);background:var(--cream);padding:10px 0;border-radius:10px;font-family:var(--sans);font-size:.85rem;cursor:pointer;transition:.2s}
+.slots button:hover,.slots button.on{background:var(--sage-dark);color:#fff;border-color:var(--sage-dark)}
+.booking .btn{width:100%;justify-content:center}
+
+/* footer */
+footer{background:var(--ink);color:rgba(247,241,232,.7);padding:70px 0 30px;font-size:.92rem}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px;margin-bottom:50px}
+footer .logo{color:var(--cream);margin-bottom:14px}
+footer h5{color:var(--cream);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a:hover{color:var(--cream)}
+.news{display:flex;margin-top:6px}
+.news input{flex:1;min-width:0;padding:13px 16px;border-radius:999px 0 0 999px;border:0;font-family:var(--sans)}
+.news button{border:0;background:var(--clay);color:#fff;padding:0 18px;border-radius:0 999px 999px 0;font-weight:700;cursor:pointer}
+.f-bottom{border-top:1px solid rgba(247,241,232,.12);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+
+/* mobile sticky cta */
+.m-cta{display:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* tablet */
+@media (max-width:1024px){
+  .pain-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid .svc:last-child{grid-column:span 2}
+  .t-grid{grid-template-columns:repeat(2,1fr)}
+  .t-grid .t:last-child{display:none}
+  .ig{grid-template-columns:repeat(3,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .cta-box{grid-template-columns:1fr;padding:60px 40px}
+  .hero-grid{gap:40px}
+  .hero-badge{left:-10px}
+}
+/* mobile */
+@media (max-width:820px){
+  .burger{display:block}
+  .menu{position:fixed;inset:78px 0 auto 0;background:var(--cream);flex-direction:column;gap:0;padding:10px 24px 28px;transform:translateY(-130%);transition:.4s ease;box-shadow:0 20px 40px -20px rgba(0,0,0,.2);z-index:-1}
+  .menu.open{transform:none}
+  .menu a{padding:14px 0;width:100%;border-bottom:1px solid var(--sand)}
+  .menu .btn{margin-top:14px;justify-content:center;border-bottom:0}
+  .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.x span:nth-child(2){opacity:0}
+  .burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hero{padding:40px 0 70px}
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .hero-img{order:-1;max-width:420px;margin:0 auto}
+  .hero-badge{left:10px;bottom:24px}
+  section{padding:80px 0}
+  .steps{grid-template-columns:1fr;gap:30px}
+  .about-grid{gap:40px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .pain-grid,.svc-grid,.t-grid{grid-template-columns:1fr}
+  .svc-grid .svc:last-child{grid-column:auto}
+  .t-grid .t:last-child{display:block}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .strip .wrap{justify-content:center}
+  .strip span{font-size:1.05rem}
+  .cta-box{padding:46px 24px;border-radius:24px}
+  .f-grid{grid-template-columns:1fr}
+  .m-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:60}
+  .m-cta .btn{width:100%;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.35)}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>Design concept</b> · Built from your brief to show the direction · Your brand, copy & photos go in the real build</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo" aria-label="Rooted Table Nutrition home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#7A8B6F"/><path d="M32 48c0-14 6-22 16-26-2 12-8 22-16 26zm0 0c0-10-4-17-12-20 1 9 5 16 12 20z" fill="#F7F1E8"/></svg>
+      Rooted Table
+    </a>
+    <div class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#services">Work With Me</a>
+      <a href="#process">How It Works</a>
+      <a href="#journal">Journal</a>
+      <a href="#book" class="btn btn-primary">Book a Free Call</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" style="padding-top:80px">
+  <div class="blob a"></div><div class="blob b"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Holistic Health & Nutrition Coaching</span>
+      <h1>Feel at home in your body <em>again.</em></h1>
+      <p class="lead">Personalized, whole-food nutrition coaching to restore your energy, calm your gut and balance your hormones, with no strict diets and no guesswork.</p>
+      <div class="hero-ctas">
+        <a href="#book" class="btn btn-primary">Book Your Free Discovery Call →</a>
+        <a href="#services" class="btn btn-ghost">Explore Programs</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>300+</strong>clients supported</div>
+        <div><strong>4.9★</strong>average rating</div>
+        <div><strong>12 wk</strong>signature program</div>
+      </div>
+    </div>
+    <div class="hero-img reveal d2">
+      <img class="main" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&q=80" alt="Colorful whole-food nourish bowls on a table">
+      <div class="hero-badge">
+        <div class="dot">🌿</div>
+        <p><b>Next opening</b>New clients this week</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Whole-food first</span><span>·</span><span>Root-cause focused</span><span>·</span><span>Virtual sessions worldwide</span><span>·</span><span>No restrictive diets</span>
+  </div>
+</div>
+
+<section id="pain">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Sound familiar?</span>
+      <h2>You've tried everything, and you're still tired.</h2>
+      <p>Most of my clients arrive after years of conflicting advice. Together we find the root cause, not another quick fix.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal"><div class="ic">☀️</div><h3>Low energy</h3><p>Afternoon crashes and needing coffee to get through the day.</p></div>
+      <div class="pain reveal d1"><div class="ic">🌀</div><h3>Gut issues</h3><p>Bloating, discomfort and unpredictable digestion.</p></div>
+      <div class="pain reveal d2"><div class="ic">🌙</div><h3>Hormone shifts</h3><p>Irregular cycles, mood swings and restless sleep.</p></div>
+      <div class="pain reveal d3"><div class="ic">🍽️</div><h3>Food stress</h3><p>Feeling confused, guilty or overwhelmed about what to eat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <img class="reveal" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900&q=80" alt="Nutrition coach in a calm, natural setting">
+    <div class="reveal d2">
+      <span class="eyebrow">Meet your coach</span>
+      <h2>Hi, I'm Maya. I help women nourish, not punish.</h2>
+      <p>After healing my own gut and burnout through food and lifestyle, I trained as a holistic nutritionist to help women do the same, with a plan that fits real life.</p>
+      <p>My approach blends evidence-based nutrition with gentle habit change, so the results actually last.</p>
+      <div class="creds"><span>Certified Holistic Nutritionist</span><span>Gut Health Specialist</span><span>Functional Wellness</span></div>
+      <a href="#book" class="btn btn-ghost">Read My Story</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Work with me</span>
+      <h2>Support that meets you where you are</h2>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="imgw"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&q=80" alt="Fresh vegetables"></div>
+        <div class="svc-body"><span class="tag">1:1 Coaching</span><h3>Root Reset</h3><p>A personalized 12-week plan with bi-weekly sessions, meal guidance and messaging support.</p><a href="#book">Book a discovery call →</a></div></div>
+      <div class="svc feature reveal d1"><div class="imgw"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80" alt="Nourishing salad bowl"></div>
+        <div class="svc-body"><span class="tag">Most popular</span><h3>Gut Harmony Program</h3><p>An 8-week guided program to calm bloating and rebuild digestion, with recipes and protocols.</p><a href="#book">See if it's right for you →</a></div></div>
+      <div class="svc reveal d2"><div class="imgw"><img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=800&q=80" alt="Healthy breakfast spread"></div>
+        <div class="svc-body"><span class="tag">Self-paced</span><h3>Nourish Guides</h3><p>Downloadable meal plans and recipe guides for busy weeks. Start today at your own pace.</p><a href="#book">Browse guides →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Three simple steps to feeling like you</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Book a free call</h3><p>A relaxed 20-minute chat about your goals, history and what hasn't worked.</p></div>
+      <div class="step reveal d1"><h3>Get your plan</h3><p>A personalized nutrition and lifestyle roadmap built around your body and schedule.</p></div>
+      <div class="step reveal d2"><h3>Feel the shift</h3><p>Ongoing support, adjustments and accountability until the changes feel natural.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stories">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Client stories</span>
+      <h2>Real change, in their words</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t reveal"><div class="stars">★★★★★</div><blockquote>"For the first time in years I wake up with energy. The plan felt doable from day one."</blockquote><cite><b>Client name</b>Root Reset client</cite></div>
+      <div class="t reveal d1"><div class="stars">★★★★★</div><blockquote>"My bloating is gone and I finally understand what my body needs."</blockquote><cite><b>Client name</b>Gut Harmony Program</cite></div>
+      <div class="t reveal d2"><div class="stars">★★★★★</div><blockquote>"Kind, knowledgeable and so practical. I stopped feeling guilty about food."</blockquote><cite><b>Client name</b>1:1 Coaching</cite></div>
+    </div>
+    <p class="note">Placeholder testimonials for layout. Your real client reviews go here.</p>
+  </div>
+</section>
+
+<section id="journal" style="padding-top:0">
+  <div class="wrap">
+    <div class="ig-head reveal">
+      <div><span class="eyebrow">@rootedtable</span><h2>Follow along on Instagram</h2></div>
+      <a href="#" class="btn btn-ghost">Follow →</a>
+    </div>
+    <div class="ig reveal">
+      <a href="#"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=70" alt="Instagram post"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=70" alt="Instagram post"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&q=70" alt="Instagram post"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=400&q=70" alt="Instagram post"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=70" alt="Instagram post"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=70&sat=-30" alt="Instagram post"></a>
+    </div>
+  </div>
+</section>
+
+<div class="cta" id="book">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <span class="eyebrow" style="color:#FBE3D6">Free 20-minute discovery call</span>
+        <h2>Ready to feel nourished, not overwhelmed?</h2>
+        <p>Pick a time that works for you. No pressure, just a conversation about where you are and where you want to be.</p>
+      </div>
+      <div class="booking">
+        <h4>Choose a time</h4>
+        <small>Connects to your existing booking platform</small>
+        <div class="slots">
+          <button>Tue 9:00</button><button class="on">Tue 11:30</button><button>Wed 1:00</button>
+          <button>Wed 4:30</button><button>Thu 10:00</button><button>Fri 2:00</button>
+        </div>
+        <a href="#" class="btn btn-primary">Confirm My Free Call</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#" class="logo"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#7A8B6F"/><path d="M32 48c0-14 6-22 16-26-2 12-8 22-16 26zm0 0c0-10-4-17-12-20 1 9 5 16 12 20z" fill="#F7F1E8"/></svg>Rooted Table</a>
+        <p>Holistic nutrition coaching for energy, gut health and hormone balance. Virtual sessions worldwide.</p>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="#about">About</a></li><li><a href="#services">Programs</a></li><li><a href="#process">How It Works</a></li><li><a href="#journal">Journal</a></li></ul></div>
+      <div><h5>Support</h5><ul><li><a href="#book">Book a Call</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy</a></li><li><a href="#">Disclaimer</a></li></ul></div>
+      <div><h5>Free gut-friendly recipes</h5><p style="margin-bottom:10px">Weekly recipes and tips, straight to your inbox.</p>
+        <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓'"><input type="email" placeholder="Your email" aria-label="Email"><button>Join</button></form></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 Rooted Table Nutrition (concept)</span><span>Designed by Gregory Web Studio</span></div>
+  </div>
+</footer>
+
+<div class="m-cta"><a href="#book" class="btn btn-primary">Book a Free Discovery Call</a></div>
+
+<script>
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{m.classList.toggle('open');b.classList.toggle('x')});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.classList.remove('x')}));
+document.querySelectorAll('.slots button').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.slots button').forEach(x=>x.classList.remove('on'));s.classList.add('on')}));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
