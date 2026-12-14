@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing, HVAC & Electrical Services in Your City | Northline Home Services</title>
+<meta name="description" content="Licensed, insured plumbers, HVAC and electrical technicians. Same-day service, upfront pricing and a 100% satisfaction guarantee. Call or book online today.">
+<meta property="og:title" content="Northline Home Services | Website Redesign Concept">
+<meta property="og:description" content="A modern, SEO-structured home service website concept built to turn visitors into booked jobs.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230F2A44'/><path d='M14 34 32 18l18 16v14H14z' fill='none' stroke='%23F59E0B' stroke-width='5' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Northline Home Services","telephone":"(555) 014-2290","priceRange":"$$","areaServed":["Your City","Nearby Town","Westside"],"openingHours":"Mo-Su 00:00-23:59"}
+</script>
+<style>
+:root{--navy:#0F2A44;--navy2:#163A5C;--amber:#F59E0B;--amber2:#D97706;--sky:#EAF2FA;--ink:#0F172A;--muted:#5B6678;--line:#E3E8EF;--white:#fff;--head:'Sora',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--r:16px;--max:1200px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+.kicker{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:12px;font-weight:600;font-size:.98rem;transition:.25s;border:2px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn-amber{background:var(--amber);color:var(--navy)}
+.btn-amber:hover{background:#fbb33a;transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(245,158,11,.7)}
+.btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-line:hover{background:#fff;color:var(--navy)}
+.concept{background:#000;color:#cbd5e1;text-align:center;font-size:.78rem;padding:8px 14px}
+.concept b{color:#fff}
+.topbar{background:var(--navy);color:#cbd5e1;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:12px}
+.topbar .live{display:flex;align-items:center;gap:8px}
+.topbar .live i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.3rem;color:var(--navy)}
+.logo svg{width:36px;height:36px}
+.menu{display:flex;align-items:center;gap:30px;font-weight:500;font-size:.95rem}
+.menu a:not(.btn):hover{color:var(--amber2)}
+.menu .phone{font-family:var(--head);font-weight:700;color:var(--navy)}
+.menu .btn{padding:12px 20px}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);margin:5px auto;transition:.3s}
+.hero{position:relative;color:#fff;background:linear-gradient(100deg,rgba(15,42,68,.96) 0%,rgba(15,42,68,.85) 45%,rgba(15,42,68,.35) 100%),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80') center/cover;padding:90px 0 110px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.hero p.lead{font-size:1.15rem;color:#d6e2ee;margin:20px 0 30px;max-width:560px}
+.hero h1 span{color:var(--amber)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-size:.9rem;color:#d6e2ee}
+.badges div{display:flex;align-items:center;gap:8px}
+.badges b{color:var(--amber)}
+.quote{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.quote h2{font-size:1.45rem;margin-bottom:4px}
+.quote p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.quote label{display:block;font-size:.8rem;font-weight:600;margin:12px 0 6px}
+.quote input,.quote select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-family:var(--body);font-size:.95rem;background:#f8fafc}
+.quote input:focus,.quote select:focus{outline:2px solid var(--amber);border-color:transparent}
+.quote .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quote .btn{width:100%;margin-top:18px}
+.quote small{display:block;text-align:center;color:var(--muted);margin-top:10px;font-size:.78rem}
+.trust{background:var(--sky);padding:28px 0}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust div{display:flex;align-items:center;gap:14px}
+.trust .ic{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:1.4rem;flex-shrink:0;box-shadow:0 6px 16px -8px rgba(15,42,68,.3)}
+.trust strong{display:block;font-family:var(--head);color:var(--navy)}
+.trust span{font-size:.85rem;color:var(--muted)}
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.head p{color:var(--muted);max-width:480px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s;background:#fff;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 28px 50px -30px rgba(15,42,68,.45);border-color:transparent}
+.card .im{overflow:hidden;aspect-ratio:16/10}
+.card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover img{transform:scale(1.06)}
+.card .bd{padding:24px;display:flex;flex-direction:column;flex:1}
+.card ul{list-style:none;margin:12px 0 18px;display:grid;gap:6px;font-size:.92rem;color:var(--muted);flex:1}
+.card li::before{content:"✓ ";color:var(--amber2);font-weight:700}
+.card a{font-weight:600;color:var(--navy)}
+.card a:hover{color:var(--amber2)}
+.why{background:var(--navy);color:#fff}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.why img{border-radius:20px;aspect-ratio:5/4;object-fit:cover;width:100%}
+.why .pic{position:relative}
+.why .stat{position:absolute;right:-20px;bottom:-24px;background:var(--amber);color:var(--navy);padding:20px 24px;border-radius:16px;font-family:var(--head)}
+.why .stat b{font-size:2rem;display:block;line-height:1}
+.why p.sub{color:#b9c8d8;margin:16px 0 26px}
+.points{display:grid;gap:18px}
+.points div{display:flex;gap:16px}
+.points .n{width:42px;height:42px;border-radius:10px;background:var(--navy2);display:grid;place-items:center;color:var(--amber);font-family:var(--head);font-weight:700;flex-shrink:0}
+.points p{color:#b9c8d8;font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{padding:28px;border-radius:var(--r);background:var(--sky);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;margin-bottom:16px}
+.step p{color:var(--muted);font-size:.93rem;margin-top:6px}
+.reviews{background:#f8fafc}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rv .r{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.rv .stars{color:var(--amber);letter-spacing:2px;margin-bottom:10px}
+.rv blockquote{font-size:1rem;margin-bottom:16px}
+.rv cite{font-style:normal;font-size:.88rem;color:var(--muted)}
+.rv cite b{color:var(--ink);display:block}
+.note{text-align:center;font-size:.8rem;color:var(--muted);margin-top:18px;font-style:italic}
+.areas-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips a{border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:.9rem;transition:.2s}
+.chips a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-family:var(--head);font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";color:var(--amber2);font-size:1.4rem;line-height:1;transition:.3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:10px}
+.cta{padding:0 0 100px}
+.cta-box{background:linear-gradient(120deg,var(--amber),#fbbf24);border-radius:26px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta-box h2{color:var(--navy)}
+.cta-box p{color:#4a3a12;margin-top:8px}
+.cta-box .btn{background:var(--navy);color:#fff}
+.cta-box .btn:hover{background:var(--navy2)}
+footer{background:#0B1F33;color:#94a3b8;padding:64px 0 28px;font-size:.92rem}
+.f{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:40px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer h4{color:#fff;font-family:var(--head);font-size:.95rem;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.fb{border-top:1px solid #1e3a55;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+.mbar{display:none}
+.rev{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.rev.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .quote{max-width:560px}
+  .trust .wrap{grid-template-columns:repeat(2,1fr)}
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .rv{grid-template-columns:repeat(2,1fr)}
+  .rv .r:last-child{display:none}
+  .why-grid,.areas-grid{gap:44px}
+  .f{grid-template-columns:1fr 1fr}
+  .menu{gap:20px}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .menu{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 22px 24px;transform:translateY(-140%);transition:.35s;box-shadow:0 20px 40px -20px rgba(0,0,0,.25);z-index:-1}
+  .menu.open{transform:none}
+  .menu a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .menu .btn{margin-top:14px;border:0}
+  .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.x span:nth-child(2){opacity:0}
+  .burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .why-grid,.areas-grid{grid-template-columns:1fr}
+  .why .stat{right:12px}
+  section{padding:76px 0}
+  .hero{padding:60px 0 80px}
+  .topbar .hide-m{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .trust .wrap,.svc,.steps,.rv{grid-template-columns:1fr}
+  .rv .r:last-child{display:block}
+  .ctas .btn{width:100%}
+  .quote{padding:24px}
+  .quote .row{grid-template-columns:1fr}
+  .cta-box{padding:38px 24px}
+  .cta-box .btn{width:100%}
+  .f{grid-template-columns:1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60}
+  .mbar a{padding:15px;border-radius:12px;text-align:center;font-weight:600;box-shadow:0 12px 26px -10px rgba(0,0,0,.4)}
+  .mbar .c{background:var(--navy);color:#fff}
+  .mbar .q{background:var(--amber);color:var(--navy)}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Redesign concept</b> · Direction preview built from your brief · Your logo, services, photos & city go in the real build</div>
+<div class="topbar"><div class="wrap"><div class="live"><i></i>Technicians available today</div><div class="hide-m">Mon–Sun · 24/7 emergency service</div><div>📍 Serving Your City & surrounding areas</div></div></div>
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo" aria-label="Northline Home Services home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0F2A44"/><path d="M14 34 32 18l18 16v14H14z" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round"/></svg>Northline</a>
+    <div class="menu" id="menu">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#areas">Service Areas</a>
+      <a href="#faq">FAQ</a>
+      <a href="tel:5550142290" class="phone">(555) 014-2290</a>
+      <a href="#quote" class="btn btn-amber">Get a Free Quote</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<main>
+<section class="hero" id="quote">
+  <div class="wrap hero-grid">
+    <div class="rev">
+      <span class="kicker" style="color:var(--amber)">Plumbing · HVAC · Electrical</span>
+      <h1>Fast, reliable home repairs in <span>Your City</span>, done right the first time.</h1>
+      <p class="lead">Licensed, background-checked technicians, upfront pricing before any work starts, and same-day appointments. Your home is in good hands.</p>
+      <div class="ctas"><a href="tel:5550142290" class="btn btn-amber">📞 Call (555) 014-2290</a><a href="#services" class="btn btn-line">View Services</a></div>
+      <div class="badges"><div><b>★ 4.9</b> Google rating</div><div><b>✓</b> Licensed & insured</div><div><b>✓</b> Upfront pricing</div></div>
+    </div>
+    <form class="quote rev d2" onsubmit="event.preventDefault();this.querySelector('.btn').textContent='✓ Request received';">
+      <h2>Request your free quote</h2>
+      <p>We reply in under 15 minutes during business hours.</p>
+      <div class="row"><div><label for="n">Name</label><input id="n" placeholder="Jane Smith"></div><div><label for="p">Phone</label><input id="p" placeholder="(555) 000-0000"></div></div>
+      <label for="s">Service needed</label>
+      <select id="s"><option>Plumbing repair</option><option>Heating & cooling</option><option>Electrical</option><option>Water heater</option><option>Something else</option></select>
+      <label for="z">ZIP code</label><input id="z" placeholder="12345">
+      <button class="btn btn-amber">Get My Free Quote →</button>
+      <small>No obligation · No spam · Same-day slots available</small>
+    </form>
+  </div>
+</section>
+<div class="trust"><div class="wrap">
+  <div class="rev"><div class="ic">⏱️</div><div><strong>Same-day service</strong><span>Book by noon, fixed today</span></div></div>
+  <div class="rev d1"><div class="ic">💲</div><div><strong>Upfront pricing</strong><span>No surprise fees</span></div></div>
+  <div class="rev d2"><div class="ic">🛡️</div><div><strong>Licensed & insured</strong><span>Background-checked techs</span></div></div>
+  <div class="rev d3"><div class="ic">👍</div><div><strong>Satisfaction guarantee</strong><span>We make it right</span></div></div>
+</div></div>
+<section id="services">
+  <div class="wrap">
+    <div class="head rev"><div><span class="kicker">Our services</span><h2>Everything your home needs,<br>one trusted team</h2></div><p>Each service gets its own SEO page, so you show up when people search for exactly what they need.</p></div>
+    <div class="svc">
+      <article class="card rev"><div class="im"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&q=75" alt="Plumber repairing a sink pipe"></div><div class="bd"><h3>Plumbing</h3><ul><li>Leak & drain repair</li><li>Water heater installs</li><li>Repiping & fixtures</li></ul><a href="#quote">Plumbing services →</a></div></article>
+      <article class="card rev d1"><div class="im"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&q=75" alt="Electrician working on an electrical panel"></div><div class="bd"><h3>Electrical</h3><ul><li>Panel upgrades</li><li>Lighting & outlets</li><li>EV charger installs</li></ul><a href="#quote">Electrical services →</a></div></article>
+      <article class="card rev d2"><div class="im"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=75" alt="Technician on a home service job"></div><div class="bd"><h3>Heating & Cooling</h3><ul><li>AC repair & tune-ups</li><li>Furnace service</li><li>New system installs</li></ul><a href="#quote">HVAC services →</a></div></article>
+    </div>
+  </div>
+</section>
+<section class="why" id="why">
+  <div class="wrap why-grid">
+    <div class="pic rev"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=75" alt="Well-maintained modern family home"><div class="stat"><b>15+ yrs</b>serving local homes</div></div>
+    <div class="rev d2">
+      <span class="kicker" style="color:var(--amber)">Why homeowners choose us</span>
+      <h2>Clear answers, on-time techs and work that lasts</h2>
+      <p class="sub">Homeowners compare 3–4 companies before they call. This section gives them the reasons to call you first.</p>
+      <div class="points">
+        <div><div class="n">01</div><div><h3>On time, every time</h3><p>Two-hour arrival windows with a text when your tech is on the way.</p></div></div>
+        <div><div class="n">02</div><div><h3>Price before work</h3><p>You approve a written quote before anything starts. No surprises.</p></div></div>
+        <div><div class="n">03</div><div><h3>Guaranteed workmanship</h3><p>Every repair is backed by our labor warranty.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="head rev"><div><span class="kicker">How it works</span><h2>Booked in minutes, fixed fast</h2></div></div>
+    <div class="steps">
+      <div class="step rev"><h3>Call or book online</h3><p>Pick a time that suits you, including same-day.</p></div>
+      <div class="step rev d1"><h3>Get a clear quote</h3><p>Your tech diagnoses the issue and explains your options.</p></div>
+      <div class="step rev d2"><h3>We fix it right</h3><p>Clean, careful work with your home respected.</p></div>
+      <div class="step rev d3"><h3>Enjoy peace of mind</h3><p>Follow-up check and warranty on every job.</p></div>
+    </div>
+  </div>
+</section>
+<section class="reviews">
+  <div class="wrap">
+    <div class="head rev"><div><span class="kicker">Reviews</span><h2>What your neighbors say</h2></div><p>Live Google reviews pull in here automatically to build trust and support local rankings.</p></div>
+    <div class="rv">
+      <div class="r rev"><div class="stars">★★★★★</div><blockquote>"Showed up within the window, explained everything and fixed our leak in an hour."</blockquote><cite><b>Customer name</b>Plumbing repair</cite></div>
+      <div class="r rev d1"><div class="stars">★★★★★</div><blockquote>"Fair price, very professional, and they cleaned up after themselves."</blockquote><cite><b>Customer name</b>AC repair</cite></div>
+      <div class="r rev d2"><div class="stars">★★★★★</div><blockquote>"Easy to book online and the electrician was fantastic."</blockquote><cite><b>Customer name</b>Panel upgrade</cite></div>
+    </div>
+    <p class="note">Placeholder reviews for layout. Your real Google reviews go here.</p>
+  </div>
+</section>
+<section id="areas">
+  <div class="wrap areas-grid">
+    <div class="rev"><span class="kicker">Service areas</span><h2>Proudly serving Your City and nearby communities</h2><p style="color:var(--muted);margin-top:14px">Dedicated location pages help you rank in every town you serve, not just your home city.</p>
+      <div class="chips"><a href="#">Your City</a><a href="#">Northside</a><a href="#">Westfield</a><a href="#">Lakeview</a><a href="#">Oak Park</a><a href="#">Riverside</a><a href="#">Hillcrest</a></div></div>
+    <div class="faq rev d2" id="faq">
+      <span class="kicker">FAQ</span>
+      <details open><summary>Do you offer same-day service?</summary><p>Yes. Book before noon and we'll usually have a technician to you the same day.</p></details>
+      <details><summary>How much does a service call cost?</summary><p>We give a clear, written price before any work starts, so you're never surprised.</p></details>
+      <details><summary>Are your technicians licensed and insured?</summary><p>Every technician is licensed, insured and background-checked.</p></details>
+      <details><summary>Do you handle emergencies?</summary><p>Yes, we offer 24/7 emergency service for burst pipes, no heat and electrical hazards.</p></details>
+    </div>
+  </div>
+</section>
+<div class="cta"><div class="wrap"><div class="cta-box rev"><div><h2>Need help today?</h2><p>Talk to a real person and get a technician scheduled in minutes.</p></div><a href="tel:5550142290" class="btn">📞 Call (555) 014-2290</a></div></div></div>
+</main>
+<footer><div class="wrap">
+  <div class="f">
+    <div><a href="#" class="logo"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#163A5C"/><path d="M14 34 32 18l18 16v14H14z" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linejoin="round"/></svg>Northline</a><p>Plumbing, HVAC and electrical services for homeowners in Your City and surrounding areas.</p></div>
+    <div><h4>Services</h4><ul><li><a href="#services">Plumbing</a></li><li><a href="#services">Electrical</a></li><li><a href="#services">Heating & Cooling</a></li><li><a href="#services">Water Heaters</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#why">About</a></li><li><a href="#areas">Service Areas</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>(555) 014-2290</li><li>hello@northline.example</li><li>123 Main Street, Your City</li><li>Open 24/7 for emergencies</li></ul></div>
+  </div>
+  <div class="fb"><span>© 2026 Northline Home Services (concept)</span><span>Designed by Gregory Web Studio</span></div>
+</div></footer>
+<div class="mbar"><a href="tel:5550142290" class="c">📞 Call Now</a><a href="#quote" class="q">Free Quote</a></div>
+<script>
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{m.classList.toggle('open');b.classList.toggle('x')});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.classList.remove('x')}));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
