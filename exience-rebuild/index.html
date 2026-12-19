@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Exience · WordPress rebuild preview (homepage)</title>
+<meta name="description" content="Homepage rebuild preview: Elementor Pro on Hello Elementor with ACF-driven sections.">
+<meta property="og:title" content="Exience homepage · WordPress rebuild preview">
+<meta property="og:description" content="Homepage rebuilt as an Elementor Pro + ACF structure, with accessibility fixes.">
+<meta property="og:image" content="https://peaceful-coconut-asghvyjeuv.ploi.xyz/images/werken-bij/toezichthouder-031.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23070033'/><text x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23F6821F' font-family='Arial'>X</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Elementor Site Settings equivalents (global colours, typography, buttons, spacing) */
+:root{--e-global-color-primary:#070033;--e-global-color-accent:#F6821F;--e-global-color-text:#1A1A2E;--e-global-color-muted:#5A5873;--e-global-color-light:#F4F4F7;--e-global-color-line:#E6E6EE;--radius:4px;--card:8px;--max:1200px;--space:80px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--e-global-color-text);background:#fff;line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--e-global-color-accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:16px;top:-60px;background:var(--e-global-color-primary);color:#fff;padding:12px 18px;border-radius:var(--radius);z-index:200;font-weight:600}
+.skip:focus{top:16px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--e-global-color-primary);font-weight:700;line-height:1.2}
+h2{font-size:clamp(1.6rem,3vw,2rem);text-align:center;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:var(--radius);font-weight:600;font-size:.95rem;transition:.2s;border:0;cursor:pointer}
+.btn-primary{background:var(--e-global-color-primary);color:#fff}
+.btn-primary:hover{background:#15105a}
+.btn-accent{background:var(--e-global-color-accent);color:var(--e-global-color-primary)}
+.btn-accent:hover{filter:brightness(1.07)}
+.btn-light{background:#E1E1E1;color:var(--e-global-color-primary)}
+
+/* preview bar */
+.pbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:150;background:#0D0D12;color:#cfd2da;border-radius:999px;padding:6px 6px 6px 18px;display:flex;align-items:center;gap:12px;font-size:.82rem;box-shadow:0 16px 36px -10px rgba(0,0,0,.5);max-width:calc(100% - 24px)}
+.pbar b{color:#fff}
+.pbar button{background:var(--e-global-color-accent);color:var(--e-global-color-primary);border:0;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer;white-space:nowrap;font-family:inherit}
+
+/* build-structure labels */
+.tag{display:none;position:absolute;top:10px;left:10px;z-index:40;background:#7C3AED;color:#fff;font-size:.72rem;font-weight:600;padding:5px 10px;border-radius:4px;letter-spacing:.02em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+body.show .tag{display:block}
+body.show [data-b]{outline:2px dashed #7C3AED;outline-offset:-2px}
+[data-b]{position:relative}
+
+/* header (Theme Builder) */
+.site-header{position:fixed;top:16px;left:16px;right:16px;z-index:60;background:#fff;border-radius:8px;box-shadow:0 8px 24px -12px rgba(7,0,51,.25)}
+.site-header .in{max-width:var(--max);margin:0 auto;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.site-header img{height:34px;width:auto}
+.site-header nav ul{display:flex;gap:30px;list-style:none;font-size:.92rem;font-weight:500;color:var(--e-global-color-primary)}
+.site-header nav a:hover{color:var(--e-global-color-accent)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--e-global-color-primary);margin:5px auto;transition:.3s}
+
+/* hero */
+.hero{min-height:560px;aspect-ratio:1920/900;max-height:900px;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(7,0,51,.15),rgba(7,0,51,.55)),url('https://peaceful-coconut-asghvyjeuv.ploi.xyz/images/werken-bij/toezichthouder-031.webp') center 30%/cover;padding-bottom:70px}
+.hero h1{color:#fff;font-size:clamp(2rem,4vw,2.6rem);margin-bottom:22px;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.intro{background:var(--e-global-color-primary);color:#fff;text-align:center;padding:48px 24px}
+.intro p{max-width:820px;margin:0 auto;font-size:1.08rem;color:rgba(255,255,255,.92)}
+
+section.blk{padding:var(--space) 0}
+/* services loop grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{border:1px solid var(--e-global-color-line);border-radius:var(--card);padding:36px 28px;text-align:center;transition:.25s;display:flex;flex-direction:column;align-items:center}
+.svc:hover{box-shadow:0 20px 40px -24px rgba(7,0,51,.35);transform:translateY(-4px)}
+.svc svg{width:34px;height:34px;stroke:var(--e-global-color-accent);margin-bottom:16px}
+.svc h3{font-size:1.15rem;margin-bottom:10px}
+.svc p{color:var(--e-global-color-muted);font-size:.95rem;flex:1}
+.svc a{margin-top:16px;font-weight:600;color:var(--e-global-color-primary)}
+.svc a:hover{color:var(--e-global-color-accent)}
+
+/* certifications */
+.certs{padding:32px 0}
+.certs .lbl{text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--e-global-color-muted);margin-bottom:20px}
+.certs .row{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap}
+.certs img{height:60px;width:auto;filter:grayscale(1);opacity:.8;transition:.2s}
+.certs img:hover{filter:none;opacity:1}
+
+/* projects */
+.proj{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:repeat(3,1fr);gap:18px;min-height:520px}
+.pc{position:relative;border-radius:var(--card);overflow:hidden;background:#ddd center/cover;display:flex;align-items:flex-end;padding:22px;color:#fff;min-height:160px}
+.pc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,0,51,0) 30%,rgba(7,0,51,.85));transition:.3s}
+.pc:hover::before{background:linear-gradient(180deg,rgba(7,0,51,.2),rgba(7,0,51,.9))}
+.pc>div{position:relative}
+.pc h3{color:#fff;font-size:1.15rem;font-weight:600}
+.pc small{color:var(--e-global-color-accent);font-weight:600;font-size:.8rem}
+.pc p{font-size:.88rem;color:rgba(255,255,255,.85);margin-top:4px}
+.pc.big{grid-row:1/4}
+.pc.big h3{font-size:1.5rem}
+
+/* werk bij */
+.wb{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.wb .img{border-radius:var(--card);aspect-ratio:4/3;background:url('https://peaceful-coconut-asghvyjeuv.ploi.xyz/images/opleidingen.jpg') center/cover}
+.wb h3{font-size:1.5rem;margin-bottom:14px}
+.wb p{color:var(--e-global-color-muted)}
+.wb blockquote{margin:24px 0;padding:20px 22px;border-left:4px solid var(--e-global-color-accent);background:var(--e-global-color-light);border-radius:0 var(--card) var(--card) 0;font-style:italic;color:var(--e-global-color-text)}
+.wb cite{display:block;font-style:normal;font-weight:600;font-size:.88rem;margin-top:10px;color:var(--e-global-color-primary)}
+.wb cite span{display:block;font-weight:400;color:var(--e-global-color-muted)}
+
+/* cta */
+.cta{background:var(--e-global-color-accent);text-align:center;padding:72px 24px}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--e-global-color-primary);margin-bottom:26px}
+
+/* footer (Theme Builder) */
+.site-footer{background:var(--e-global-color-primary);color:rgba(255,255,255,.8);padding:64px 0 28px;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.site-footer h3{color:#fff;font-size:.8rem;letter-spacing:.14em;margin-bottom:16px}
+.site-footer ul{list-style:none;display:grid;gap:8px}
+.site-footer a:hover{color:var(--e-global-color-accent)}
+.site-footer address{font-style:normal;display:grid;gap:4px;margin-bottom:18px}
+.fb{border-top:1px solid rgba(255,255,255,.15);padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem}
+.fb a{text-decoration:underline}
+
+@media (max-width:1024px){
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .proj{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .pc.big{grid-row:auto;grid-column:1/3;min-height:300px}
+  .wb{gap:36px}
+  .site-header nav ul{gap:20px}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .site-header nav{position:absolute;top:88px;left:0;right:0;background:#fff;border-radius:8px;box-shadow:0 16px 32px -16px rgba(7,0,51,.35);display:none}
+  .site-header nav.open{display:block}
+  .site-header nav ul{flex-direction:column;gap:0;padding:8px 20px}
+  .site-header nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--e-global-color-line)}
+  .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded=true] span:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .wb{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  :root{--space:64px}
+  .hero{aspect-ratio:auto;min-height:480px}
+}
+@media (max-width:600px){
+  .grid3,.proj{grid-template-columns:1fr}
+  .pc.big{grid-column:auto}
+  .fgrid{grid-template-columns:1fr}
+  .certs .row{gap:28px}
+  .certs img{height:46px}
+  .site-header{left:10px;right:10px;top:10px}
+  .site-header .in{height:68px}
+  .site-header img{height:28px}
+  .pbar{font-size:.74rem;padding-left:14px}
+  .pbar .hide-m{display:none}
+  .site-footer{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip">Naar hoofdinhoud</a>
+
+<header class="site-header" data-b><span class="tag">Theme Builder · Header</span>
+  <div class="in">
+    <a href="#" aria-label="Exience home"><img src="https://cdn.sanity.io/images/8xyf081a/production/7ee1e00d99bf78efb302d0b6a6d49c0821ec8990-2500x518.jpg?fm=webp&q=80" alt="Exience"></a>
+    <nav id="nav" aria-label="Hoofdmenu"><ul>
+      <li><a href="#diensten">Diensten</a></li><li><a href="#">Opleidingen</a></li><li><a href="#werken-bij">Werken bij</a></li><li><a href="#">Over ons</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li>
+    </ul></nav>
+    <button class="burger" id="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main-content">
+<section class="hero" data-b><span class="tag">Hero · ACF: hero_title, hero_image, hero_button</span>
+  <div>
+    <h1>Werk bij Exience</h1>
+    <a href="#diensten" class="btn btn-primary">Onze diensten</a>
+  </div>
+</section>
+
+<div class="intro"><p>Exience levert veiligheidstoezicht, projectondersteuning en opleidingen aan het energienetwerk. Wij zijn specialist in het begeleiden van werkzaamheden bij alle grote netbeheerders en zetten ons dagelijks in voor veiligheid en vakmanschap.</p></div>
+
+<section class="blk" id="diensten" data-b><span class="tag">Loop Grid · CPT: diensten (ACF icon, excerpt)</span>
+  <div class="wrap">
+    <h2>Onze diensten</h2>
+    <div class="grid3">
+      <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>Toezicht E-veiligheid</h3><p>Professioneel toezicht op werkzaamheden aan het energienetwerk voor alle grote netbeheerders.</p><a href="#">Meer info <span aria-hidden="true">→</span><span class="sr" hidden> over Toezicht E-veiligheid</span></a></article>
+      <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Projectondersteuning</h3><p>Gekwalificeerde specialisten voor projecten in de energiesector.</p><a href="#">Meer info <span aria-hidden="true">→</span></a></article>
+      <article class="svc"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><h3>Opleidingen &amp; Certificering</h3><p>Het opleidingscentrum voor alle benodigde certificeringen om in de energiesector te mogen werken.</p><a href="#">Meer info <span aria-hidden="true">→</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="certs" data-b><span class="tag">Global widget · Certificeringen</span>
+  <div class="wrap">
+    <p class="lbl">ONZE CERTIFICERINGEN</p>
+    <div class="row">
+      <img src="https://cdn.sanity.io/images/8xyf081a/production/4193e07af84c496230140e2c0dc447b096223d43-488x488.png?fm=webp&q=80" alt="ISO 9001 gecertificeerd">
+      <img src="https://cdn.sanity.io/images/8xyf081a/production/42b454adb8fc857139c3a8ab55e1570f513b9fd7-176x160.png?fm=webp&q=80" alt="Stichting Normering Arbeid, De Norm voor betrouwbaarheid">
+      <img src="https://cdn.sanity.io/images/8xyf081a/production/b97be430b923a11a01c118b66b8c99ab4e234120-596x500.png?fm=webp&q=80" alt="NEN SCL Trede 3">
+      <img src="https://cdn.sanity.io/images/8xyf081a/production/3668c85261965e6b098fee8e27062846d3fba3ed-448x195.png?fm=webp&q=80" alt="VCU">
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-b><span class="tag">Loop Grid · CPT: projecten (ACF opdrachtgever) · hidden until launch</span>
+  <div class="wrap">
+    <h2>Onze projecten</h2>
+    <div class="proj">
+      <article class="pc big" style="background-image:url('https://cdn.sanity.io/images/8xyf081a/production/56d70c0ded677ac8dca05eb5d79eff66301a08c3-1200x675.png?fm=webp&q=80')"><div><small>Opdrachtgever: Liander</small><h3>Transformatorstation Gelderland</h3><p>Nieuwbouw transformatorstation voor het landelijk elektriciteitsnet.</p></div></article>
+      <article class="pc" style="background-image:url('https://cdn.sanity.io/images/8xyf081a/production/95738210c61febe8edd305d0e00f1fe022160f23-848x358.png?fm=webp&q=80')"><div><small>Opdrachtgever: Stedin</small><h3>Netuitbreiding Zuid-Holland</h3></div></article>
+      <article class="pc" style="background-image:url('https://cdn.sanity.io/images/8xyf081a/production/d929ad0e1ff6b7939dce0121741c82990d9edb98-682x393.png?fm=webp&q=80')"><div><small>Opdrachtgever: Enexis</small><h3>Noodstroomvoorziening Utrecht</h3></div></article>
+      <article class="pc" style="background-image:url('https://cdn.sanity.io/images/8xyf081a/production/662455b2a0f079b4f6c680804a01546b2570e4a3-800x450.png?fm=webp&q=80')"><div><small>Opdrachtgever: Tennet</small><h3>Verdeelstation Amersfoort</h3></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="werken-bij" style="padding-top:0" data-b><span class="tag">Section template · Werken bij (ACF quote)</span>
+  <div class="wrap">
+    <h2>Werk bij Exience</h2>
+    <div class="wb">
+      <div class="img" role="img" aria-label="Opleiding in het opleidingscentrum van Exience"></div>
+      <div>
+        <h3>Opleidingen &amp; Certificering</h3>
+        <p>Werk in het energienetwerk vraagt om de juiste certificering. Via Exience haal je alle erkende aanwijzingen in ons eigen opleidingscentrum, met instructeurs die zelf uit het veld komen.</p>
+        <blockquote>Veel bedrijven willen niet investeren in 55+ medewerkers. Maar bij Exience kon ik na een uitgebreide kennismaking en een meeloop dag aan de slag als toezichthouder E-veiligheid in opleiding. De opleiding stond al klaar voordat ik er zelf om had gevraagd.<cite>Michel Zelis<span>Toezichthouder E-veiligheid i.o.</span></cite></blockquote>
+        <a href="#" class="btn btn-light">Bekijk vacatures</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" data-b><span class="tag">Global widget · CTA</span>
+  <h2>Klaar voor de volgende stap in je carrière?</h2>
+  <p>Bekijk onze openstaande vacatures en ontdek de mogelijkheden bij Exience.</p>
+  <a href="#" class="btn btn-primary">Bekijk vacatures</a>
+</section>
+</main>
+
+<footer class="site-footer" data-b><span class="tag">Theme Builder · Footer</span>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h3>CONTACT</h3><address><strong>Exience B.V.</strong><span>Jean Monnetpark 35</span><span>7336 BA Apeldoorn</span><span>Tel: 055-3601615</span><span>info@exience.nl</span></address><a href="#" class="btn btn-accent">Online urenportal</a></div>
+      <div><h3>LINKS</h3><ul><li><a href="#diensten">Diensten</a></li><li><a href="#">Opleidingen</a></li><li><a href="#werken-bij">Werken bij</a></li><li><a href="#">Over ons</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h3>VOLG ONS</h3><ul><li><a href="#">LinkedIn</a></li><li><a href="#">Facebook</a></li><li><a href="#">Twitter</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 Exience B.V. – Alle rechten voorbehouden</span><span><a href="#">Privacybeleid</a> · <a href="#">Cookie-instellingen</a></span></div>
+  </div>
+</footer>
+
+<div class="pbar" role="region" aria-label="Preview"><span><b>Rebuild preview</b><span class="hide-m"> · Homepage as Elementor Pro + ACF · not the live site</span></span><button id="tg" aria-pressed="false">Show build structure</button></div>
+
+<script>
+const bu=document.getElementById('burger'),nv=document.getElementById('nav');
+bu.addEventListener('click',()=>{const o=nv.classList.toggle('open');bu.setAttribute('aria-expanded',o)});
+nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');bu.setAttribute('aria-expanded',false)}));
+const tg=document.getElementById('tg');
+tg.addEventListener('click',()=>{const s=document.body.classList.toggle('show');tg.setAttribute('aria-pressed',s);tg.textContent=s?'Hide build structure':'Show build structure'});
+</script>
+</body>
+</html>
