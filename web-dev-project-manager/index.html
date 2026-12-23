@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How I'd run your web development project | Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2453d6;--ink:#0f172a;--muted:#5b6475;--line:#e3e7ef;--soft:#f5f7fb;--g:#12805c;--a:#b7791f;--r:#c53030}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:62px 0 54px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;font-weight:800;max-width:800px}
+header p{margin-top:14px;font-size:18px;opacity:.9;max-width:700px}
+section{padding:50px 0;border-bottom:1px solid var(--line)}
+h2{font-size:25px;font-weight:800;margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:24px;max-width:720px}
+.panel{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 16px 44px rgba(15,23,42,.08);background:#fff}
+.ph{background:var(--soft);padding:12px 18px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line)}
+.ph span{font-weight:500;color:var(--muted)}
+/* timeline */
+.tl{padding:18px;overflow-x:auto}
+.tl-grid{min-width:640px;display:grid;grid-template-columns:150px repeat(8,1fr);gap:6px 4px;align-items:center;font-size:13px}
+.wk{color:var(--muted);font-weight:600;text-align:center}
+.lbl{font-weight:600}
+.bar{height:22px;border-radius:6px;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.done{background:var(--g)}.now{background:var(--b)}.next{background:#94a3b8}
+.ms{width:14px;height:14px;background:var(--a);transform:rotate(45deg);margin:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:0 18px 16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* status */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.col{padding:18px;border-right:1px solid var(--line)}
+.col:last-child{border-right:0}
+.col h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.col ul{list-style:none;font-size:14px;color:var(--muted)}
+.col li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.health{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);font-size:13px}
+.pill{padding:4px 10px;border-radius:99px;font-weight:700}
+.pg{background:#e6f4ee;color:var(--g)}.pa{background:#fdf3e3;color:var(--a)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:0}
+.sev{font-weight:700;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.hi{background:#fdecec;color:var(--r)}.md{background:#fdf3e3;color:var(--a)}.lo{background:#e6f4ee;color:var(--g)}
+.tw{overflow-x:auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:16px;margin-bottom:4px}.card p{color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+footer{padding:30px 0 46px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">Preview · prepared for your job post</span>
+  <h1>One plan, one source of truth, and no surprises at launch.</h1>
+  <p>A sample of how I'd plan, track and report on your web development project, from kickoff to delivery.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>1. The plan everyone works from</h2>
+  <p class="lead">Scope, milestones and owners agreed in week one, so the team builds against dates, not guesses.</p>
+  <div class="panel">
+    <div class="ph">Project timeline <span>Sample: 8-week website build</span></div>
+    <div class="tl"><div class="tl-grid">
+      <div></div><div class="wk">W1</div><div class="wk">W2</div><div class="wk">W3</div><div class="wk">W4</div><div class="wk">W5</div><div class="wk">W6</div><div class="wk">W7</div><div class="wk">W8</div>
+      <div class="lbl">Discovery &amp; scope</div><div class="bar done" style="grid-column:span 1">Signed off</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      <div class="lbl">Design</div><div></div><div class="bar done" style="grid-column:span 2">Approved</div><div></div><div></div><div></div><div></div><div></div>
+      <div class="lbl">Development</div><div></div><div></div><div></div><div class="bar now" style="grid-column:span 3">In progress</div><div></div><div></div>
+      <div class="lbl">Content &amp; SEO</div><div></div><div></div><div></div><div></div><div class="bar now" style="grid-column:span 2">In progress</div><div></div><div></div>
+      <div class="lbl">QA &amp; testing</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="bar next">Next</div><div></div>
+      <div class="lbl">Launch &amp; handover</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="ms"></div>
+    </div></div>
+    <div class="legend"><span><i style="background:var(--g)"></i>Done</span><span><i style="background:var(--b)"></i>In progress</span><span><i style="background:#94a3b8"></i>Upcoming</span><span><i style="background:var(--a)"></i>Launch milestone</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>2. A weekly status report stakeholders read in 2 minutes</h2>
+  <p class="lead">Every week: what's done, what's next, what's blocked, and whether we're still on schedule and on budget.</p>
+  <div class="panel">
+    <div class="ph">Weekly status · Week 5 <span>Sample report</span></div>
+    <div class="cols">
+      <div class="col"><h3 style="color:var(--g)">Done</h3><ul><li>Homepage and service templates built</li><li>Contact form connected and tested</li><li>Staging site shared for review</li></ul></div>
+      <div class="col"><h3 style="color:var(--b)">Next</h3><ul><li>Blog and booking pages</li><li>Mobile layout pass</li><li>Content upload, pages 1–12</li></ul></div>
+      <div class="col"><h3 style="color:var(--r)">Blocked / needs you</h3><ul><li>Final copy for About page (owner: client, due Fri)</li><li>Booking tool login for integration</li></ul></div>
+    </div>
+    <div class="health"><span class="pill pg">Schedule: on track</span><span class="pill pg">Budget: on track</span><span class="pill pa">Scope: 1 change request pending</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>3. Risks caught early, scope kept under control</h2>
+  <p class="lead">Risks get an owner and a fix before they become delays. New requests are estimated before they're added, so scope creep never sneaks in.</p>
+  <div class="panel tw">
+    <div class="ph">Risk &amp; change log <span>Sample entries</span></div>
+    <table>
+      <tr><th>Item</th><th>Impact</th><th>Owner</th><th>Action</th></tr>
+      <tr><td>Client content arriving late</td><td><span class="sev hi">High</span></td><td>PM + client</td><td>Content deadline set 2 weeks before QA; placeholder plan agreed</td></tr>
+      <tr><td>Third-party booking integration untested</td><td><span class="sev md">Medium</span></td><td>Developer</td><td>Test connection in week 4, not launch week</td></tr>
+      <tr><td>Change request: add a members area</td><td><span class="sev md">+5 days</span></td><td>PM</td><td>Estimated and sent for approval; not started until signed off</td></tr>
+      <tr><td>Hosting speed on large images</td><td><span class="sev lo">Low</span></td><td>Developer</td><td>Image compression added to build checklist</td></tr>
+    </table>
+  </div>
+  <p class="note">All data on this page is fictional sample data to show the format.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What you can expect</h2>
+  <div class="grid">
+    <div class="card"><h3>Always know where things stand</h3><p>A shared board plus a weekly written report. No chasing anyone for updates.</p></div>
+    <div class="card"><h3>Problems surface early</h3><p>Risks are flagged in the week they appear, with an owner and a fix.</p></div>
+    <div class="card"><h3>Scope stays in scope</h3><p>Every change is estimated and approved before work starts.</p></div>
+    <div class="card"><h3>A clean launch</h3><p>QA checklist, sign-offs and a documented handover.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Prepared for your Upwork job post · December 2026</div></footer>
+</body>
+</html>
